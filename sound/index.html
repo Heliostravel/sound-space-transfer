@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>מרחב צליל</title>
+<meta name="claude:search" content="תצוגה מקדימה של אפליקציית צליל ומדיטציה בעברית, בסגנון אפליקציות סטרימינג: איורי נוף לכל רצועה, מדפים נגללים, נגן מוקטן ונגן במסך מלא. כוללת מדיטציות מונחות, קערות טיבטיות לנגינה במגע, תדרים להרגעה, שינה, חלימה וזימון מציאות, מסעות מוזיקה (סיטאר, מדבר, סתיו) ומצב סדנה למנחים. כל הצליל נוצר בדפדפן.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@300;400;500&family=Heebo:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0f1012;--bg2:#17181b;--ink:#f3efe8;--mute:rgba(243,239,232,.6);--line:rgba(243,239,232,.12);--pad:max(4vw,16px)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Heebo,system-ui,sans-serif;font-weight:400;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body.lock{overflow:hidden}
+h1,h2,h3{font-family:"Frank Ruhl Libre",Georgia,serif;font-weight:300;line-height:1.02;margin:0}
+p{margin:0}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+svg{display:block}
+
+header.top{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:10px 24px;flex-wrap:wrap;padding:12px var(--pad);background:rgba(15,16,18,.92);border-bottom:1px solid var(--line)}
+.word{font-family:"Frank Ruhl Libre",serif;font-size:24px;font-weight:400}
+nav{display:flex;gap:2px;flex-wrap:wrap}
+nav a{color:var(--mute);text-decoration:none;padding:8px 14px;min-height:44px;display:inline-flex;align-items:center;border-radius:999px;font-size:15px;font-weight:500}
+nav a:hover{color:var(--ink)}
+.brandl{display:flex;align-items:center;gap:14px}.bsback{color:var(--mute);text-decoration:none;font-size:14px;padding:10px 0;min-height:44px;display:inline-flex;align-items:center}.bsback:hover{color:var(--ink)}.bsback::before{content:'→';margin-inline-end:6px}[dir=ltr] .bsback::before{content:'←'}
+.langbtn{background:transparent;color:var(--ink);border:1px solid rgba(243,239,232,.28);border-radius:999px;min-height:36px;padding:0 14px;font:inherit;font-size:14px;cursor:pointer}.langbtn:hover{background:rgba(243,239,232,.1)}
+[dir=ltr] .seek input::-webkit-slider-runnable-track{background:linear-gradient(to right,var(--ink) var(--p),rgba(243,239,232,.22) var(--p))}
+nav a[aria-current=page]{color:#111;background:var(--ink)}
+
+.eyebrow{font-size:14px;color:var(--mute);font-weight:500}
+.hero{position:relative;height:min(76vh,700px);min-height:480px;overflow:hidden}
+.hero .art,.hero .art svg{position:absolute;inset:0;width:100%;height:100%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,var(--bg) 0%,rgba(15,16,18,.6) 32%,rgba(15,16,18,0) 62%)}
+.hcap{position:absolute;z-index:1;inset-inline:var(--pad);bottom:clamp(28px,5vw,60px);max-width:680px;display:grid;gap:14px}
+.hcap h1{font-size:clamp(48px,7.4vw,104px)}
+.hcap .d{max-width:52ch;color:rgba(243,239,232,.84);font-size:17px}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.cta{display:inline-flex;gap:10px;align-items:center;background:var(--ink);color:#111;border:0;border-radius:999px;padding:12px 24px 12px 28px;font-weight:500;min-height:50px}
+.cta svg{width:18px;height:18px;fill:#111}
+.ghost{display:inline-flex;align-items:center;gap:8px;background:rgba(243,239,232,.1);border:0;border-radius:999px;padding:12px 22px;min-height:50px;font-weight:500}
+.ghost:hover{background:rgba(243,239,232,.18)}
+
+.shelf{padding-top:clamp(32px,4.5vw,56px)}
+.sh{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;padding-inline:var(--pad);margin-bottom:16px}
+.sh h2{font-size:clamp(26px,2.8vw,34px);font-weight:400}
+.sh p{color:var(--mute);font-size:15px;margin-top:6px}
+.arr{display:flex;gap:6px;flex:none}
+.arr button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:none;display:grid;place-items:center}
+.arr button:hover{border-color:var(--ink)}
+.arr svg{width:16px;height:16px;fill:none;stroke:var(--ink);stroke-width:2}
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(230px,27vw,330px);gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px var(--pad) 12px;scroll-padding-inline:var(--pad);scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.rail.tall{grid-auto-columns:clamp(180px,20vw,250px)}
+.rail.sm{grid-auto-columns:clamp(150px,15vw,190px)}
+.card{scroll-snap-align:start;background:none;border:0;padding:0;text-align:start;display:grid;align-content:start;gap:2px}
+.card .art{position:relative;display:block;aspect-ratio:16/10;border-radius:14px;overflow:hidden;margin-bottom:10px;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.card .art svg{width:100%;height:100%}
+.rail.tall .card .art{aspect-ratio:4/5}
+.rail.sm .card .art{aspect-ratio:1}
+.card:hover .art{transform:translateY(-4px)}
+.card b{font-weight:500;font-size:17px}
+.card small{color:var(--mute);font-size:14px;line-height:1.4}
+.card .live{position:absolute;inset-inline-start:10px;bottom:10px;background:var(--ink);color:#111;border-radius:999px;font-size:13px;font-weight:600;padding:3px 10px;display:none}
+.card.on .live{display:block}
+.note{color:var(--mute);font-size:14px;padding:18px var(--pad) 0;max-width:80ch}
+
+.ih{position:relative;padding:clamp(36px,5vw,64px) var(--pad) 28px;background:radial-gradient(ellipse 70% 60% at 50% 85%,#2b2116 0%,var(--bg) 72%)}
+.ih .hcap{position:static;max-width:640px}
+.bowls{display:flex;align-items:flex-end;justify-content:center;gap:clamp(4px,1.6vw,24px);flex-wrap:wrap;padding:40px 0 8px}
+.bowl{background:none;border:0;padding:0;display:grid;justify-items:center;gap:10px;touch-action:none;user-select:none;-webkit-user-select:none;position:relative}
+.bowl .lb{font-size:13px;color:var(--mute);text-align:center;line-height:1.35}
+.bowl .lb b{display:block;color:var(--ink);font-size:15px;font-weight:500}
+.bowl .rip{position:absolute;left:50%;top:22%;width:62%;aspect-ratio:3/1;translate:-50% -50%;border:1.5px solid #ecd08f;border-radius:50%;opacity:0;pointer-events:none}
+.bowl.hit .rip{animation:rip 1.6s ease-out}
+.bowl.rim .rip{animation:rip 1.2s ease-out infinite}
+@keyframes rip{from{opacity:.9;scale:1}to{opacity:0;scale:2.3}}
+.inst{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center;margin-top:20px}
+select{background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:16px;min-height:44px}
+
+.wk{padding:clamp(36px,5vw,64px) var(--pad) 0;display:grid;gap:22px}
+.wk .hcap{position:static;max-width:700px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips button{border:1px solid var(--line);background:none;border-radius:999px;padding:8px 16px;min-height:44px;font-size:15px}
+.chips button:hover{border-color:var(--ink)}
+.tl{display:flex;gap:3px;height:84px}
+.tl span{flex:var(--m) 1 0;background:var(--c);color:#16120e;border-radius:10px;padding:10px;font-size:13px;font-weight:500;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;display:flex;flex-direction:column;justify-content:space-between}
+.tl span i{font-style:normal;opacity:.7}
+.tl span.cur{outline:2px solid var(--ink);outline-offset:2px}
+.segs{padding:8px var(--pad) 0}
+.seg{display:grid;grid-template-columns:28px 14px minmax(0,1.3fr) auto minmax(0,1fr) 44px;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.seg .n{color:var(--mute);font-variant-numeric:tabular-nums}
+.seg .sw{width:12px;height:12px;border-radius:50%;background:var(--c)}
+.seg input[type=text]{background:transparent;border:0;border-bottom:1px solid transparent;font-family:"Frank Ruhl Libre",serif;font-size:21px;padding:6px 0;min-height:44px;width:100%}
+.seg input[type=text]:focus{border-color:var(--ink);outline:0}
+.mins{display:flex;align-items:center;gap:2px}
+.mins button,.seg .x{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:transparent;font-size:19px;line-height:1}
+.mins output{min-width:4.4em;text-align:center;font-variant-numeric:tabular-nums}
+
+.card .art img,.th img,.circ img,.npbg img,.hero .art img{width:100%;height:100%;object-fit:cover;display:block}
+.hero .art img{position:absolute;inset:0}
+footer{padding:48px var(--pad) 120px;margin-top:56px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+footer p{max-width:90ch;margin-bottom:6px}
+
+.mini{position:fixed;z-index:40;bottom:12px;inset-inline:12px;max-width:760px;margin-inline:auto;display:flex;align-items:center;gap:10px;background:#1d1e22;border-radius:18px;padding:8px 10px 8px 12px;box-shadow:0 18px 40px rgba(0,0,0,.45);overflow:hidden}
+.mo{flex:1;display:flex;align-items:center;gap:12px;background:none;border:0;padding:0;text-align:start}
+.th{width:48px;height:48px;border-radius:10px;overflow:hidden;flex:none}
+.th svg{width:100%;height:100%}
+.tx{display:grid;min-width:0}
+.tx b{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tx small{color:var(--mute);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mclock{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+.ic{width:44px;height:44px;border-radius:50%;background:rgba(243,239,232,.09);border:0;display:grid;place-items:center;flex:none}
+.ic:hover{background:rgba(243,239,232,.18)}
+.ic svg{width:20px;height:20px;fill:var(--ink)}
+.mpr{position:absolute;bottom:0;inset-inline:0;height:2px;background:var(--line)}
+.mpr i{display:block;height:100%;width:0;background:var(--ink)}
+@media(max-width:560px){.mclock{display:none}}
+
+.np{position:fixed;inset:0;z-index:60;background:#0b0c0e;overflow:auto}
+.npbg{position:fixed;inset:0;opacity:.55}
+.npbg svg{width:100%;height:100%}
+.npbg::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(11,12,14,.35),rgba(11,12,14,.9) 80%)}
+.npin{position:relative;min-height:100%;display:grid;grid-template-rows:auto 1fr auto;gap:12px;padding:14px var(--pad) 22px}
+.nptop{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.npmid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(20px,4vw,72px);max-width:1180px;margin:0 auto;width:100%}
+.stage{position:relative;width:min(100%,540px);aspect-ratio:1;justify-self:center}
+.circ{position:absolute;inset:19%;border-radius:50%;overflow:hidden;box-shadow:0 30px 90px rgba(0,0,0,.5)}
+.circ svg{width:100%;height:100%}
+#cv{position:absolute;inset:0;width:100%;height:100%}
+.nptext{display:grid;gap:14px;align-content:center}
+#npttl{font-size:clamp(42px,5.6vw,78px)}
+.npd{color:rgba(243,239,232,.8);max-width:46ch}
+.npline{font-family:"Frank Ruhl Libre",serif;font-size:clamp(22px,2.4vw,31px);line-height:1.45;max-width:24ch;min-height:4.4em}
+.dots{display:flex;gap:5px;max-width:420px}
+.dots i{flex:1;height:3px;border-radius:2px;background:rgba(243,239,232,.2)}
+.dots i.on{background:var(--ink)}
+.phs{display:flex;gap:6px;max-width:460px}
+.phs span{flex:1;border-top:2px solid rgba(243,239,232,.2);padding-top:6px;font-size:13px;color:var(--mute)}
+.phs span.done{border-color:rgba(243,239,232,.55)}
+.phs span.on{border-color:var(--ink);color:var(--ink);font-weight:500}
+.phs button{all:unset;cursor:pointer;flex:1;border-top:2px solid rgba(243,239,232,.2);padding-top:6px;font-size:13px;color:var(--mute);transition:color .2s,border-color .2s}
+.phs button:hover{color:var(--ink)}.phs button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.phs button.done{border-color:rgba(243,239,232,.55)}.phs button.on{border-color:var(--ink);color:var(--ink);font-weight:500}
+.seek{width:min(560px,100%);display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+.seek[hidden]{display:none}
+.seek:not([hidden])~#npclock{display:none!important}
+.seek input[type=range]{width:100%;min-width:0;justify-self:stretch;height:22px;margin:0;background:transparent;-webkit-appearance:none;appearance:none;cursor:pointer;--p:0%}
+.seek input::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(to left,var(--ink) var(--p),rgba(243,239,232,.22) var(--p))}
+.seek input::-moz-range-track{height:4px;border-radius:2px;background:rgba(243,239,232,.22)}
+.seek input::-moz-range-progress{height:4px;border-radius:2px;background:var(--ink)}
+.seek input::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;margin-top:-5px;border-radius:50%;background:var(--ink);border:0;transition:transform .15s}
+.seek input::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--ink);border:0}
+.seek input:hover::-webkit-slider-thumb,.seek input:active::-webkit-slider-thumb{transform:scale(1.25)}
+.seek input:focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:4px}
+.skip{position:relative;font-size:0}.skip b{position:absolute;inset:0;display:grid;place-items:center;font-size:8px;font-weight:700;padding-top:4px;color:var(--ink);pointer-events:none}
+.skip[hidden]{display:none}
+.mpr.can{height:4px;cursor:pointer}.mpr.can::before{content:"";position:absolute;inset:-8px 0}
+.chk{display:flex;gap:10px;align-items:center;min-height:44px;color:var(--mute);font-size:14px}
+.chk input{width:20px;height:20px;accent-color:#f3efe8}
+.big{font-family:"Frank Ruhl Libre",serif;font-weight:300;font-size:clamp(60px,9vw,120px);line-height:1;font-variant-numeric:tabular-nums}
+.bar{height:3px;background:rgba(243,239,232,.18);border-radius:2px;overflow:hidden;max-width:460px}
+.bar i{display:block;height:100%;width:0;background:var(--ink)}
+.cue{border-inline-start:2px solid var(--ink);padding-inline-start:16px;font-size:19px;max-width:44ch}
+.cue small{display:block;color:var(--mute);font-size:13px}
+.npctl{display:grid;justify-items:center;gap:12px}
+.npctl .row{display:flex;align-items:center;gap:22px}
+.pp{width:76px;height:76px;border-radius:50%;background:var(--ink);border:0;display:grid;place-items:center}
+.pp svg{width:30px;height:30px;fill:#111}
+.opts{display:flex;gap:10px 24px;flex-wrap:wrap;justify-content:center;color:var(--mute);font-size:14px}
+.opts label{display:flex;align-items:center;gap:10px;min-height:44px}
+input[type=range]{accent-color:#f3efe8;width:130px}
+.np.proj .nptop,.np.proj .opts,.np.proj .wkctl{display:none}
+.np.part .cue{display:none}
+@media(max-width:860px){
+ .npmid{grid-template-columns:minmax(0,1fr);text-align:center;justify-items:center}
+ .stage{width:min(100%,360px)}
+ .nptext{justify-items:center}
+ .seg{grid-template-columns:24px 12px minmax(0,1fr) 44px}
+ .seg .mins,.seg select{grid-column:3}
+ .seg .x{grid-row:1;grid-column:4}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+ <span class="brandl"><a class="bsback" id="bsback" href="/">מרחב נשימה</a><span class="word">מרחב צליל</span></span>
+ <nav aria-label="אזורים">
+  <a href="#frequencies">תדרים ומוזיקה</a>
+  <a href="#meditate">מדיטציות</a>
+  <a href="#sound">סאונד הילינג</a>
+  <a href="#workshop">למנחים</a>
+ </nav>
+ <button id="lang" class="langbtn" aria-label="Language / שפה">English</button>
+</header>
+<main id="view"></main>
+<footer>
+ <p>הצלילים והתדרים נועדו להרפיה ולתרגול אישי. אין להם השפעה רפואית מוכחת והם אינם תחליף לטיפול. אין להאזין בזמן נהיגה או הפעלת מכונות.</p>
+ <p>פעימות בינאורליות פועלות רק באוזניות. אנשים עם אפילפסיה, קוצב לב או בהריון יתייעצו עם רופא לפני שימוש.</p>
+ <p>הצליל נוצר בזמן אמת בדפדפן.</p>
+</footer>
+
+<div id="mini" class="mini" hidden>
+ <button id="mopen" class="mo" aria-label="פתיחת הנגן"><span class="th" id="mth"></span><span class="tx"><b id="mtt"></b><small id="msub"></small></span></button>
+ <span id="mclock" class="mclock"></span>
+ <button id="mplay" class="ic" aria-label="השהיה"><svg id="mpi" viewBox="0 0 24 24"></svg></button>
+ <button id="mstop" class="ic" aria-label="עצירה"><svg viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="1.5"/></svg></button>
+ <span class="mpr" id="mprw" role="slider" aria-label="מיקום בהאזנה" tabindex="-1"><i id="mpr"></i></span>
+</div>
+
+<div id="np" class="np" hidden role="dialog" aria-modal="true" aria-label="נגן">
+ <div class="npbg" id="npbg"></div>
+ <div class="npin">
+  <div class="nptop">
+   <button id="npclose" class="ic" aria-label="מזעור הנגן"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="#f3efe8" stroke-width="2"/></svg></button>
+   <span id="npkick" class="eyebrow"></span>
+   <span style="width:44px"></span>
+  </div>
+  <div class="npmid">
+   <div class="stage"><div class="circ" id="npart"></div><canvas id="cv" aria-hidden="true"></canvas></div>
+   <div class="nptext"><h2 id="npttl"></h2><div id="npbody" style="display:grid;gap:14px"></div></div>
+  </div>
+  <div class="npctl">
+   <div class="seek" id="seekw" hidden><span id="seekel">0:00</span><input type="range" id="seek" min="0" max="1000" step="1" value="0" aria-label="מיקום בהאזנה"><span id="seeklen">0:00</span></div>
+   <span id="npclock" class="mclock" style="display:block"></span>
+   <div class="row">
+    <button id="npstop" class="ic" aria-label="עצירה"><svg viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="1.5"/></svg></button>
+    <button id="npback" class="ic skip" aria-label="15 שניות אחורה" hidden><svg viewBox="0 0 24 24" fill="#f3efe8"><path d="M12 5V1L7 6l5 5V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z"/></svg><b>15</b></button>
+    <button id="npplay" class="pp" aria-label="השהיה"><svg id="nppi" viewBox="0 0 24 24"></svg></button>
+    <button id="npfwd" class="ic skip" aria-label="15 שניות קדימה" hidden><svg viewBox="0 0 24 24" fill="#f3efe8" style="transform:scaleX(-1)"><path d="M12 5V1L7 6l5 5V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z"/></svg><b>15</b></button>
+   </div>
+   <div class="opts">
+    <label>עוצמה <input type="range" id="vol" min="0" max="1" step="0.01" value="0.7"></label>
+    <label>כיבוי אוטומטי <select id="tmr"><option value="0">ללא</option><option value="15">15 דקות</option><option value="30">30 דקות</option><option value="60">שעה</option><option value="90">שעה וחצי</option></select></label>
+   </div>
+  </div>
+ </div>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+ <linearGradient id="gm" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#ecd08f"/><stop offset=".45" stop-color="#b88a43"/><stop offset="1" stop-color="#5d3f17"/></linearGradient>
+ <linearGradient id="gr" x1="0" x2="1"><stop offset="0" stop-color="#f6e3b4"/><stop offset="1" stop-color="#9c7434"/></linearGradient>
+</defs></svg>
+<script>
+{
+const $=s=>document.querySelector(s);
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const mmss=s=>{s=Math.max(0,Math.round(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let P={};try{P=JSON.parse(localStorage.getItem('hg-sound')||'{}')}catch(e){}
+const saveP=()=>{try{localStorage.setItem('hg-sound',JSON.stringify(P))}catch(e){}};
+const LANG=((new URLSearchParams(location.search).get('lang'))||P.lang||'he')==='en'?'en':'he',EN=LANG==='en',SEGK=EN?'segsEn':'segs';
+const DICT={"רוגע": "Calm", "גלי אלפא 10 הרץ · כיוון 432": "10 Hz alpha waves · 432 tuning", "ללא הגבלה": "Unlimited", "מצב ערני ורגוע, כמו הרגע שאחרי נשימה עמוקה. רחש גלים עדין, דרון חם וקערות שמתנגנות לאט. מתאים לעבודה שקטה, קריאה או מנוחה באמצע היום.": "Alert and relaxed, like the moment after a deep breath. A soft wash of waves, a warm drone and slowly ringing bowls. For quiet work, reading or a midday rest.", "שינה": "Sleep", "גלי דלתא 2.5 הרץ · 174 הרץ": "2.5 Hz delta waves · 174 Hz", "מומלץ עם כיבוי אוטומטי": "Best with the sleep timer", "רעש חום עמוק כמו גשם רחוק, דרון נמוך מאוד וקערה בודדת פעם בכמה עשרות שניות. הצליל דועך בהדרגה לפני הכיבוי כדי לא להעיר.": "Deep brown noise like distant rain, a very low drone and a single bowl every few dozen seconds. The sound fades gradually before it stops, so it won't wake you.", "חלימה": "Dream", "גלי תטא 6 הרץ · 639 הרץ": "6 Hz theta waves · 639 Hz", "לפני השינה": "Before sleep", "המעבר שבין ערות לשינה, שם הדימויים מתחילים לזרום. פעמונים גבוהים ונדירים מעל משטח צליל רך. מתאים לדמיון מודרך ולכוונה לחלום ברור.": "The threshold between waking and sleep, where images begin to flow. Rare, high chimes over a soft bed of sound. For guided imagery and setting an intention for lucid dreaming.", "זימון מציאות": "Manifest", "7.83 הרץ (תהודת שומאן) · 528 הרץ": "7.83 Hz (Schumann resonance) · 528 Hz", "בוקר או לפני תרגול": "Morning or before practice", "צליל בהיר ומרומם לעבודה עם כוונה ומטרה. קערות במשפחת 528, פעמונים מוזהבים ודופק איטי של 7.83 הרץ. טוב לשילוב עם מדיטציית \"העצמי שכבר הגשים\".": "A bright, uplifting sound for working with intention and goals. Bowls in the 528 family, golden chimes and a slow 7.83 Hz pulse. Pairs well with the \"Future Self\" meditation.", "קערות טיבטיות": "Tibetan Bowls", "ניקוי אנרגיה · 60 דקות": "Energy cleansing · 60 min", "שכבות צפופות של קערות נמוכות, צליל מתמשך שעולה ויורד ודרון עמוק. מסע ארוך לניקוי והרפיה, מתאים לשכיבה, ליוגה ולטיפול.": "Dense layers of low bowls, a sustained tone that rises and falls, and a deep drone. A long journey for cleansing and release, for lying down, yoga and bodywork.", "ראגה למיקוד": "Raga for Focus", "סיטאר, טנפורה ותטא 4 הרץ · 45 דקות": "Sitar, tanpura and 4 Hz theta · 45 min", "טנפורה מזמזמת ברקע ומשפטים קצרים של סיטאר בסולם פנטטוני הודי, עם שכבת תטא עדינה. לעבודה עמוקה, לכתיבה וללימוד, ולמנוחה מעומס של מסכים.": "A humming tanpura with short sitar phrases in an Indian pentatonic scale, over a gentle theta layer. For deep work, writing and study, and a break from screens.", "שלווה פנימית": "Inner Peace", "משטחי צליל ופסנתר בכיוון 432 · 30 דקות": "Pads and piano in 432 tuning · 30 min", "אקורדים רכים שמתחלפים לאט ותווי פסנתר בודדים. מוזיקה חמה ומלודית לרגעי שקט, לאיזון רגשי ולסוף היום.": "Soft, slowly shifting chords and sparse piano notes. Warm, melodic music for quiet moments, emotional balance and the end of the day.", "שיירה במדבר": "Desert Caravan", "רוח, עוד וסולם חיג'אז · 60 דקות": "Wind, oud and Hijaz scale · 60 min", "מסע איטי בין דיונות בשקיעה. רוח מדבר, עוד שמנגן בסולם המזרחי חיג'אז ותוף מסגרת רחוק. לקריאה, למחשבה ולמדיטציה בתנועה.": "A slow journey through the dunes at sunset. Desert wind, an oud playing in the Eastern Hijaz scale and a distant frame drum. For reading, reflection and moving meditation.", "רגע של סתיו": "Autumn Moment", "גשם, פסנתר ואקורדים · 15 דקות": "Rain, piano and chords · 15 min", "הפסקה קצרה באמצע היום. גשם רך, פסנתר ואקורדים חמים, ובסוף דעיכה שקטה. רבע שעה שמחזירה אתכם לעצמכם.": "A short pause in the middle of the day. Soft rain, piano and warm chords, with a quiet fade at the end. Fifteen minutes to bring you back to yourself.", "הגעה": "Arrive", "התרחבות": "Expand", "העמקה": "Deepen", "התייצבות": "Settle", "דעיכה": "Fade", "הרפיה ותחושת קרקע": "Relaxation and grounding", "רענון ותחושת שלמות": "Renewal and wholeness", "שחרור פחד ואשמה": "Releasing fear and guilt", "פתיחות לשינוי": "Openness to change", "כיוון \"טבעי\" ונינוח": "\"Natural\", easy tuning", "טרנספורמציה ואהבה": "Transformation and love", "חיבור ומערכות יחסים": "Connection and relationships", "ביטוי עצמי ופתרונות": "Self-expression and solutions", "אינטואיציה": "Intuition", "חיבור רוחני": "Spiritual connection", "\"תדר המלאכים\" במסורת הניו־אייג'": "The \"angel frequency\" in New Age tradition", "נשימה מרובעת. ננשום בקצב של ארבע: שאיפה, החזקה, נשיפה, החזקה. עקבו אחרי העיגול.": "Box breathing. We breathe in fours: in, hold, out, hold. Follow the circle.", "שאיפה": "Breathe in", "החזקה": "Hold", "נשיפה": "Breathe out", "חזרו לנשימה טבעית. שימו לב לשקט שנוצר.": "Return to your natural breath. Notice the stillness you've created.", "עוגן של שקט": "Anchor of Calm", "NLP · עיגון": "NLP · Anchoring", "מצאו תנוחה נוחה. אפשר לעצום עיניים, או להניח למבט לנוח על נקודה אחת.": "Find a comfortable position. Close your eyes, or let your gaze rest on a single point.", "קחו שלוש נשימות איטיות. בכל נשיפה הכתפיים יורדות עוד קצת.": "Take three slow breaths. With every exhale, your shoulders drop a little more.", "היזכרו ברגע שבו הרגשתם שקט אמיתי. רגע אחד, מסוים. איפה הייתם?": "Remember a moment when you felt truly calm. One specific moment. Where were you?", "היכנסו לתוך הרגע. ראו את מה שראיתם אז, שמעו את מה ששמעתם, הרגישו את האוויר על העור.": "Step into that moment. See what you saw then, hear what you heard, feel the air on your skin.", "שימו לב איפה בגוף יושבת תחושת השקט. תנו לה לגדול ולהתבהר.": "Notice where in your body the calm lives. Let it grow and brighten.", "כשהתחושה בשיאה, הצמידו בעדינות את האגודל לאצבע המורה. החזיקו, ושחררו.": "When the feeling peaks, gently press your thumb and index finger together. Hold, and release.", "נקו את המסך הפנימי. חשבו לרגע על משהו ניטרלי, כמו צבע הדלת בבית.": "Clear the inner screen. Think for a moment about something neutral, like the color of your front door.", "עכשיו בדקו: הצמידו שוב את האגודל והמורה. שימו לב איך השקט חוזר מעצמו.": "Now test it: press your thumb and index finger together again. Notice how the calm returns by itself.", "חזרו על העיגון עוד שלוש פעמים, בכל פעם עם רגע שקט אחר. העוגן מתחזק.": "Repeat the anchor three more times, each time with a different calm moment. The anchor grows stronger.", "דמיינו מצב מחר שבו תרצו את השקט הזה. הפעילו שם את העוגן וראו איך הרגע משתנה.": "Imagine a situation tomorrow where you'll want this calm. Fire the anchor there and see how the moment changes.", "הזיזו את האצבעות, נשמו עמוק ופקחו עיניים כשאתם מוכנים. העוגן נשאר איתכם.": "Move your fingers, breathe deeply and open your eyes when you're ready. The anchor stays with you.", "נשימה מרובעת": "Box Breathing", "נשימה · לפני מצב מלחיץ": "Breath · Before a stressful moment", "המקום הבטוח": "The Safe Place", "דמיון מודרך": "Guided imagery", "התיישבו בנוחות ותנו לנשימה למצוא קצב משלה.": "Settle in comfortably and let your breath find its own rhythm.", "דמיינו שביל רך לפניכם. בכל צעד הגוף נעשה כבד ונינוח יותר.": "Imagine a soft path in front of you. With every step your body grows heavier and more at ease.", "השביל מוביל למקום שכולו שלכם. אולי חוף, אולי יער, אולי חדר שעוד לא ראיתם.": "The path leads to a place that is entirely yours. Maybe a beach, maybe a forest, maybe a room you've never seen.", "הביטו סביב. אילו צבעים יש כאן? איך נראה האור? מה אתם שומעים?": "Look around. What colors are here? What is the light like? What do you hear?", "געו במשהו במקום: חול, עלה, קיר חמים. הרגישו את המרקם.": "Touch something here: sand, a leaf, a warm wall. Feel its texture.", "כאן שום דבר לא נדרש מכם. רק להיות. הרשו לעצמכם לנוח.": "Nothing is asked of you here. Just be. Allow yourself to rest.", "בחרו סימן קטן שיזכיר לכם את המקום: מילה, צבע או צליל.": "Choose a small sign to remind you of this place: a word, a color or a sound.", "תוכלו לחזור לכאן בכל עת, דרך הסימן שלכם.": "You can return here any time, through your sign.", "צעדו בחזרה בשביל, לאט. הרגישו את הכיסא, את הרצפה, את החדר.": "Walk slowly back along the path. Feel the chair, the floor, the room.", "נשימה עמוקה. פקחו עיניים.": "A deep breath. Open your eyes.", "קו הזמן": "The Timeline", "NLP · ציר זמן": "NLP · Timeline", "נשמו עמוק ודמיינו קו שעליו מסודרים כל הזיכרונות שלכם.": "Breathe deeply and imagine a line along which all your memories are arranged.", "שימו לב לאן נמשך העבר ולאן העתיד. אין כאן נכון או לא נכון.": "Notice where the past stretches and where the future lies. There's no right or wrong here.", "רחפו מעלה, גבוה מעל הקו, עד שאתם רואים את כולו.": "Float up, high above the line, until you can see all of it.", "מצאו על הקו את הרגע הנוכחי וסמנו אותו באור.": "Find the present moment on the line and mark it with light.", "רחפו מעל העבר אל זיכרון שבו למדתם משהו חשוב. אל תיכנסו אליו, רק הביטו מלמעלה.": "Float over the past to a memory where you learned something important. Don't step into it, just look from above.", "אספו מהזיכרון את הלמידה, והשאירו שם את הרגש הכבד. מה הבנתם?": "Gather the learning from that memory, and leave the heavy feeling behind. What did you understand?", "חזרו לרגע הנוכחי ותנו ללמידה להאיר את הקו מכאן והלאה.": "Return to the present and let the learning light up the line from here onward.", "רחפו אל העתיד, חצי שנה קדימה. ראו את עצמכם פועלים מתוך הלמידה הזאת.": "Float into the future, six months ahead. See yourself acting from this learning.", "חזרו לאט לעכשיו, ורדו אל תוך הגוף.": "Slowly return to now, and settle back into your body.", "נשימה. תנועה קטנה באצבעות. פקחו עיניים.": "Breathe. A small movement of the fingers. Open your eyes.", "סריקת גוף לשינה": "Body Scan for Sleep", "שכבו על הגב, הידיים לצד הגוף. תנו למיטה לשאת את כל המשקל.": "Lie on your back, arms by your sides. Let the bed carry all your weight.", "נשיפה ארוכה דרך הפה. ועוד אחת. היום נגמר.": "A long exhale through the mouth. And another. The day is done.", "הביאו את תשומת הלב לכפות הרגליים. הן כבדות, חמימות ונחות.": "Bring your attention to your feet. They are heavy, warm and resting.", "החום עולה לשוקיים, לברכיים, לירכיים. כל שריר משתחרר.": "The warmth rises to your calves, your knees, your thighs. Every muscle lets go.", "האגן והגב התחתון שוקעים אל המזרן.": "Your pelvis and lower back sink into the mattress.", "הבטן עולה ויורדת לבד. אין צורך לעשות דבר.": "Your belly rises and falls on its own. There's nothing to do.", "החזה רחב. הכתפיים נופלות הרחק מהאוזניים.": "Your chest is wide. Your shoulders fall away from your ears.", "הזרועות, המרפקים וכפות הידיים כבדים כמו חול רטוב.": "Your arms, elbows and hands are heavy as wet sand.", "הלסת נפתחת מעט. הלשון נחה. העפעפיים כבדים.": "Your jaw softens. Your tongue rests. Your eyelids are heavy.", "כל הגוף אחד, שקט וכבד. מחשבות עוברות כמו עננים, ואינכם רודפים אחריהן.": "Your whole body is one, quiet and heavy. Thoughts pass like clouds, and you don't follow them.", "אפשר להירדם עכשיו. הצליל ימשיך ללוות אתכם.": "You can drift off now. The sound will keep you company.", "העצמי שכבר הגשים": "Future Self", "זימון מציאות · עתיד מוגשם": "Manifest · Future realized", "שבו זקוף ונינוח. נשמו אל תוך הבטן.": "Sit upright and relaxed. Breathe into your belly.", "בחרו מטרה אחת שחשובה לכם עכשיו. נסחו אותה בחיוב, כאילו כבר קרתה.": "Choose one goal that matters to you now. Phrase it positively, as if it has already happened.", "דמיינו את היום שבו היא הושגה. איפה אתם? מה השעה? מי איתכם?": "Imagine the day it's achieved. Where are you? What time is it? Who is with you?", "היכנסו לתמונה וראו דרך העיניים של עצמכם העתידי. הגבירו את הצבעים, קרבו את התמונה.": "Step into the picture and see through the eyes of your future self. Turn up the colors, bring the image closer.", "מה אתם שומעים? מה אתם אומרים לעצמכם? איך נשמע הקול?": "What do you hear? What are you saying to yourself? How does your voice sound?", "הרגישו את התחושה בגוף: איפה היא מתחילה ולאן היא זורמת.": "Feel the sensation in your body: where it begins and where it flows.", "מהעתיד, הביטו לאחור אל היום. מה היה הצעד הראשון שעשיתם?": "From the future, look back at today. What was the first step you took?", "קחו איתכם את הצעד ואת התחושה, והחזירו אותם אל ההווה.": "Take the step and the feeling with you, and bring them back to the present.", "התחייבו לצעד אחד קטן ב-24 השעות הקרובות.": "Commit to one small step in the next 24 hours.", "נשימה עמוקה, ופקחו עיניים.": "A deep breath, and open your eyes.", "דו": "C", "רה": "D", "מי": "E", "פה": "F", "סול": "G", "לה": "A", "סי": "B", "שורש": "Root", "בטן": "Sacral", "מקלעת": "Solar plexus", "לב": "Heart", "גרון": "Throat", "עין שלישית": "Third eye", "כתר": "Crown", "אמבט קערות": "Bowl Bath", "שבע קערות מתנגנות בסדר אקראי מעל דרון נמוך": "Seven bowls ringing in random order over a low drone", "עלייה בצ'אקרות": "Chakra Ascent", "מהקערה הנמוכה לגבוהה, 40 שניות לכל אחת": "From the lowest bowl to the highest, 40 seconds each", "גל גונג": "Gong Wave", "גונג עמוק כל 25 שניות, עם רחש נמוך": "A deep gong every 25 seconds, over a low hush", "פעמוני רוח": "Wind Chimes", "פעמונים גבוהים ושקטים, טוב לפתיחה וסגירה": "High, quiet chimes, good for opening and closing", "פעמונים": "Chimes", "גלים לנשימה": "Breathing waves", "גונג": "Gong", "שקט": "Silence", "ראגה (סיטאר)": "Raga (sitar)", "נחיתה": "Landing", "הזמינו לשכב או לשבת בנוחות, לכסות בשמיכה ולעצום עיניים. דברו לאט ובקול נמוך.": "Invite everyone to lie down or sit comfortably, cover up with a blanket and close their eyes. Speak slowly and softly.", "נשימה מכוונת": "Guided breathing", "הנחו נשימה: שאיפה ב-4, נשיפה ב-6. אחרי כמה סבבים תנו לנשימה להיות טבעית.": "Guide the breath: in for 4, out for 6. After a few rounds, let the breath become natural.", "נגנו בקערות או השאירו את ההקלטה. אפשר לעבור בין המשתתפים. בלי מילים, הצליל מוביל.": "Play the bowls or let the recording run. You can move between participants. No words; the sound leads.", "מסע פנימי": "Inner journey", "הזמינו כל משתתף לבחור כוונה: \"מה הייתי רוצה לקחת מהמפגש?\". אחר כך שקט.": "Invite each participant to choose an intention: \"What would I like to take from this session?\" Then silence.", "הודיעו מראש שיגיע צליל עמוק וחזק, כדי שאיש לא ייבהל.": "Let people know in advance that a deep, loud sound is coming, so no one is startled.", "אינטגרציה": "Integration", "הזמינו לשים לב לתחושות בגוף. בקשו תנועה קטנה באצבעות ובכפות הרגליים.": "Invite people to notice the sensations in their body. Ask for small movements of the fingers and toes.", "חזרה": "Return", "ספרו מ-5 עד 1. הזמינו להתהפך על הצד ולקום לאט. מים בהישג יד.": "Count down from 5 to 1. Invite people to roll onto their side and rise slowly. Keep water within reach.", "סריקת גוף": "Body scan", "הובילו את תשומת הלב מכפות הרגליים ועד הראש, אזור אחר אזור.": "Lead attention from the feet up to the head, one area at a time.", "שינה עמוקה": "Deep sleep", "שקט. הצליל ממשיך. העירו בעדינות רק בסוף.": "Silence. The sound continues. Wake people gently only at the end.", "סדנת ערב · 45 דקות": "Evening workshop · 45 min", "מפגש קצר · 20 דקות": "Short session · 20 min", "ערב שינה · 60 דקות": "Sleep evening · 60 min", "יצירת עוגן גופני לשקט, שאפשר להפעיל בכל רגע במגע של שתי אצבעות.": "Create a physical anchor for calm that you can fire at any moment with a touch of two fingers.", "ארבע שניות שאיפה, ארבע החזקה, ארבע נשיפה, ארבע החזקה. מרגיעה את מערכת העצבים לפני מצב מלחיץ.": "Four seconds in, four hold, four out, four hold. Calms the nervous system before a stressful moment.", "מסע דמיון אל מקום פנימי שכולו שלכם, ובחירת סימן שיחזיר אתכם אליו בכל עת.": "An imagery journey to an inner place that is entirely yours, and a sign that brings you back any time.", "ריחוף מעל ציר הזמן האישי, איסוף למידה מהעבר והעברתה אל העתיד.": "Floating above your personal timeline, gathering learning from the past and carrying it into the future.", "הרפיה הדרגתית מכפות הרגליים ועד הראש, וצליל שממשיך ללוות אל השינה.": "Progressive relaxation from the feet to the head, with sound that carries you into sleep.", "כניסה אל היום שבו המטרה כבר הושגה, ומשם מבט לאחור אל הצעד הראשון.": "Stepping into the day your goal is already achieved, and looking back from there to the first step.", "דק'": "min", "הרץ": "Hz", ". צליל נקי ורציף עם קערה נמוכה מדי פעם.": ". A clean, continuous tone with an occasional low bowl.", "מפגש סדנה": "Workshop session", "מצב סדנה": "Workshop mode", "מתוך": "of", "השהיה": "Pause", "נגינה": "Play", "שלב": "Stage", "הבא:": "Next:", "שלב אחרון": "Final stage", "הצגת ההנחיות": "Show guidance", "הסתרת ההנחיות": "Hide guidance", "תדרים": "Frequencies", "מסע מוזיקה": "Music journey", "תדר סולפג'יו": "Solfeggio frequency", "מסע צליל": "Sound journey", "מדיטציה מונחית": "Guided meditation", "(אין קול עברי בדפדפן הזה)": "(no English voice in this browser)", "מעבר לשלב": "Go to stage", "מומלץ להאזין באוזניות": "Best with headphones", "הקודם": "Previous", "הבא": "Next", "דקות": "min", "קערת": "Bowl", "מסע מוזיקה · ניקוי אנרגיה": "Music journey · Energy cleansing", "תדרים לפי מצב": "Frequencies by state", "רוגע, שינה, חלימה וזימון מציאות. גלים בינאורליים, להאזנה באוזניות.": "Calm, sleep, dream and manifest. Binaural beats, for listening with headphones.", "מסעות מוזיקה": "Music journeys", "מוזיקה ארוכה עם מבנה ודעיכה שקטה בסוף. נוצרת מחדש בכל האזנה.": "Long-form music with a clear arc and a quiet fade at the end. Created anew every time you listen.", "תדרי סולפג'יו": "Solfeggio frequencies", "צלילים נקיים לתרגול ולטיפול. התיאורים לפי המסורת, לא ממצא מחקרי.": "Pure tones for practice and therapy. Descriptions follow tradition, not research findings.", "מדיטציה מונחית · זימון מציאות": "Guided meditation · Manifest", "כלים מתוך ה-NLP": "Tools from NLP", "עיגון, ציר זמן ועתיד מוגשם, כתרגול מודרך.": "Anchoring, timeline and future self, as guided practice.", "רוגע, נשימה ושינה": "Calm, breath and sleep", "הקריינות כרגע היא קול המחשב, ובחלק מהדפדפנים אין קול בעברית. בגרסה הסופית אפשר להקליט את המדיטציות בקול של המנחה.": "The narration is currently a computer voice. In the final version the meditations can be recorded in the facilitator's own voice.", "כיוון": "Tuning", "מסעות צליל": "Sound journeys", "להפעלה ברקע, לתרגול אישי או בזמן טיפול.": "To play in the background, for personal practice or during a session.", "פתיחת המפגש": "Start session", "התחלת המפגש ·": "Start session ·", "שם השלב": "Stage name", "פחות דקה": "One minute less", "עוד דקה": "One minute more", "צליל": "Sound", "מחיקת שלב": "Delete stage", "שלב חדש": "New stage", "שלב קודם": "Previous stage", "שלב הבא": "Next stage", "מסך מלא להקרנה": "Full screen for projection", "הקראה בקול": "Read aloud", "מתנגן": "Playing", "האזנה": "Listen", "סאונד הילינג · תרגול אישי": "Sound healing · Personal practice", "שבע קערות": "Seven Bowls", "קערה לכל מרכז אנרגיה, מהשורש ועד הכתר. הקשה מנגנת צליל אחד, ולחיצה ארוכה מפיקה צליל מתמשך, כמו העברת מקל על שפת הקערה.": "A bowl for each energy center, from root to crown. Tap to strike a single tone; press and hold for a sustained sound, like circling a mallet around the rim.", "כיוון 440 הרץ": "440 Hz tuning", "כיוון 432 הרץ": "432 Hz tuning", "למנחים · סאונד הילינג בקבוצה": "For facilitators · Group sound healing", "בנו רצף שלבים, והמערכת תוביל את המפגש: צליל מתאים לכל שלב, מעבר עם פעמונים, ספירה לאחור והנחיה אישית למנחה. אפשר להקרין על מסך גדול ולהסתיר את ההנחיות מהמשתתפים.": "Build a sequence of stages and the system leads the session: the right sound for each stage, chime transitions, a countdown and private guidance for the facilitator. Project it on a large screen and hide the guidance from participants.", "הוספת שלב": "Add stage", "מרחב צליל": "Sound Space", "מרחב נשימה": "Breath Space", "תדרים ומוזיקה": "Frequencies & Music", "מדיטציות": "Meditations", "סאונד הילינג": "Sound Healing", "למנחים": "Facilitators", "הצלילים והתדרים נועדו להרפיה ולתרגול אישי. אין להם השפעה רפואית מוכחת והם אינם תחליף לטיפול. אין להאזין בזמן נהיגה או הפעלת מכונות.": "These sounds and frequencies are for relaxation and personal practice. They have no proven medical effect and are not a substitute for treatment. Do not listen while driving or operating machinery.", "פעימות בינאורליות פועלות רק באוזניות. אנשים עם אפילפסיה, קוצב לב או בהריון יתייעצו עם רופא לפני שימוש.": "Binaural beats only work with headphones. People with epilepsy, a pacemaker, or who are pregnant should consult a doctor before use.", "הצליל נוצר בזמן אמת בדפדפן.": "The sound is generated live in the browser.", "עוצמה": "Volume", "כיבוי אוטומטי": "Sleep timer", "ללא": "Off", "15 דקות": "15 min", "30 דקות": "30 min", "שעה": "1 hour", "שעה וחצי": "1.5 hours", "אזורים": "Sections", "פתיחת הנגן": "Open player", "עצירה": "Stop", "מיקום בהאזנה": "Playback position", "נגן": "Player", "מזעור הנגן": "Minimize player", "15 שניות אחורה": "Back 15 seconds", "15 שניות קדימה": "Forward 15 seconds", "שפה": "Language", "הנחיה למנחה": "Facilitator guidance"};
+const MISS=new Set();
+function L(s){
+ if(!EN||typeof s!=='string')return s;const t=s.trim();if(!t)return s;
+ let v=DICT[t];
+ if(v===undefined){if(s.includes('<'))return s.replace(/>([^<]+)</g,(m,x)=>'>'+L(x)+'<');if(/[\u0590-\u05FF]/.test(t))MISS.add(t);return s}
+ return s.slice(0,s.length-s.trimStart().length)+v+s.slice(s.trimEnd().length);
+}
+if(EN){
+ const h=document.documentElement;h.lang='en';h.dir='ltr';document.title=L(document.title);
+ const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let nd;while(nd=w.nextNode()){if(nd.parentNode.closest('script'))continue;if(/[\u0590-\u05FF]/.test(nd.nodeValue))nd.nodeValue=L(nd.nodeValue)}
+ document.querySelectorAll('[aria-label],[title],[placeholder],meta[name=description]').forEach(e=>['aria-label','title','placeholder','content'].forEach(a=>{const v=e.getAttribute(a);if(v&&/[\u0590-\u05FF]/.test(v))e.setAttribute(a,L(v))}));
+}
+document.getElementById('lang').textContent=EN?'עברית':'English';document.getElementById('bsback').href=EN?'/en/':'/';document.getElementById('lang').setAttribute('lang',EN?'he':'en');
+
+/* ---------- audio engine ---------- */
+let A=null;
+function audio(){
+ if(A){if(A.ctx.state==='suspended')A.ctx.resume();return A}
+ const ctx=new (window.AudioContext||window.webkitAudioContext)();
+ const master=ctx.createGain();master.gain.value=+$('#vol').value;
+ const comp=ctx.createDynamicsCompressor();comp.threshold.value=-16;comp.ratio.value=3;
+ const an=ctx.createAnalyser();an.fftSize=1024;an.smoothingTimeConstant=.86;
+ master.connect(comp);comp.connect(an);an.connect(ctx.destination);
+ const verb=ctx.createConvolver();
+ const n=ctx.sampleRate*5,b=ctx.createBuffer(2,n,ctx.sampleRate);
+ for(let c=0;c<2;c++){const d=b.getChannelData(c);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,2.8)}
+ verb.buffer=b;const wet=ctx.createGain();wet.gain.value=.5;verb.connect(wet);wet.connect(master);
+ A={ctx,master,an,verb,nb:{}};
+ A.inst=bus(1);
+ return A;
+}
+function bus(level){const {ctx}=A,g=ctx.createGain();g.gain.value=level;g.connect(A.master);const s=ctx.createGain();s.gain.value=.75;g.connect(s);s.connect(A.verb);return g}
+function noiseBuf(type){
+ if(A.nb[type])return A.nb[type];
+ const {ctx}=A,n=ctx.sampleRate*6,b=ctx.createBuffer(2,n,ctx.sampleRate);
+ for(let c=0;c<2;c++){const d=b.getChannelData(c);let b0=0,b1=0,b2=0,b3=0,b4=0,b5=0,b6=0,last=0;
+  for(let i=0;i<n;i++){const w=Math.random()*2-1;
+   if(type==='pink'){b0=.99886*b0+w*.0555179;b1=.99332*b1+w*.0750759;b2=.969*b2+w*.153852;b3=.8665*b3+w*.3104856;b4=.55*b4+w*.5329522;b5=-.7616*b5-w*.016898;d[i]=(b0+b1+b2+b3+b4+b5+b6+w*.5362)*.11;b6=w*.115926}
+   else if(type==='brown'){last=(last+.02*w)/1.02;d[i]=last*3.5}
+   else d[i]=w}}
+ return A.nb[type]=b;
+}
+function scene(fadeIn=3){
+ const a=audio(),out=bus(0),t=a.ctx.currentTime;
+ out.gain.setValueAtTime(0,t);out.gain.linearRampToValueAtTime(1,t+fadeIn);
+ const sc={out,nodes:[],timers:[],dead:false,
+  stop(f=2.5){if(sc.dead)return;sc.dead=true;sc.timers.forEach(clearTimeout);const t=a.ctx.currentTime;out.gain.cancelScheduledValues(t);out.gain.setValueAtTime(out.gain.value,t);out.gain.linearRampToValueAtTime(0,t+f);
+   setTimeout(()=>{sc.nodes.forEach(n=>{try{n.stop()}catch(e){}});out.disconnect()},f*1000+200)}};
+ return sc;
+}
+function every(sc,a,b,fn,first=.5){const go=()=>{if(sc.dead)return;fn();sc.timers.push(setTimeout(go,(a+Math.random()*(b-a))*1000))};sc.timers.push(setTimeout(go,first*1000))}
+function lfo(sc,param,rate,depth){const {ctx}=A,o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=rate;g.gain.value=depth;o.connect(g);g.connect(param);o.start();sc.nodes.push(o)}
+function drone(sc,f,lvl){
+ const {ctx}=A;
+ [[1,1],[1.5,.32],[2,.26],[3,.07],[.5,.4]].forEach(([r,a])=>{
+  const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=f*r;o.detune.value=(Math.random()-.5)*6;
+  g.gain.value=lvl*a*.7;o.connect(g);g.connect(sc.out);o.start();sc.nodes.push(o);
+  lfo(sc,g.gain,.03+Math.random()*.07,lvl*a*.3)});
+}
+function binaural(sc,c,beat,lvl){
+ const {ctx}=A;
+ [[-1,c],[1,c+beat]].forEach(([pan,f])=>{const o=ctx.createOscillator(),g=ctx.createGain(),p=ctx.createStereoPanner();o.frequency.value=f;g.gain.value=lvl;p.pan.value=pan;o.connect(g);g.connect(p);p.connect(A.master);o.start();sc.nodes.push(o);
+  sc.timers.push(0);const t=ctx.currentTime;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(lvl,t+4);sc.bins=(sc.bins||[]).concat(g)});
+ const st=sc.stop;sc.stop=(f=2.5)=>{const t=ctx.currentTime;(sc.bins||[]).forEach(g=>{g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(g.gain.value,t);g.gain.linearRampToValueAtTime(0,t+f)});st(f)};
+}
+function noise(sc,type,lvl,wave){
+ const {ctx}=A,s=ctx.createBufferSource(),f=ctx.createBiquadFilter(),g=ctx.createGain();
+ s.buffer=noiseBuf(type);s.loop=true;f.type='lowpass';f.frequency.value=type==='brown'?700:1800;g.gain.value=lvl*(wave?.6:1);
+ s.connect(f);f.connect(g);g.connect(sc.out);s.start();sc.nodes.push(s);
+ if(wave){lfo(sc,g.gain,.075,lvl*.5);lfo(sc,f.frequency,.075,500)}
+}
+function bowl(out,f,vel=.3,dur=16){
+ const {ctx}=A,t=ctx.currentTime+.02,p=ctx.createStereoPanner();p.pan.value=(Math.random()-.5)*.8;p.connect(out);
+ [[1,1],[2.76,.42],[5.4,.2],[8.93,.09],[13.3,.035]].forEach(([r,a],i)=>{const d=dur/Math.sqrt(r);
+  [0,.6+i*.35].forEach((dt,k)=>{const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=f*r+dt;
+   g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vel*a*(k?.55:1),t+.006+i*.003);g.gain.exponentialRampToValueAtTime(.0001,t+d);
+   o.connect(g);g.connect(p);o.start(t);o.stop(t+d+.1)})});
+ const n=ctx.createBufferSource(),bp=ctx.createBiquadFilter(),ng=ctx.createGain();n.buffer=noiseBuf('white');bp.type='bandpass';bp.frequency.value=Math.min(f*5,8000);bp.Q.value=3;
+ ng.gain.setValueAtTime(vel*.35,t);ng.gain.exponentialRampToValueAtTime(.0001,t+.07);n.connect(bp);bp.connect(ng);ng.connect(p);n.start(t);n.stop(t+.1);
+}
+function chime(out,f,vel=.08){
+ const {ctx}=A,t=ctx.currentTime+.02,p=ctx.createStereoPanner();p.pan.value=(Math.random()-.5)*1.2;p.connect(out);
+ [[1,1],[2.42,.5],[4.1,.25],[6.3,.1]].forEach(([r,a])=>{const o=ctx.createOscillator(),g=ctx.createGain(),d=5/Math.sqrt(r);o.frequency.value=f*r;
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vel*a,t+.004);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(p);o.start(t);o.stop(t+d+.1)});
+}
+function chimes(out,n=5){const sc=[1046,1175,1319,1568,1760,2093];for(let i=0;i<n;i++)setTimeout(()=>chime(out,pick(sc),.06),i*(140+Math.random()*260))}
+function gong(out,vel=.32){
+ const {ctx}=A,t=ctx.currentTime+.02,f=58;
+ [1,1.47,1.99,2.43,2.94,3.57,4.18,5.06,6.3].forEach((r,i)=>{const o=ctx.createOscillator(),g=ctx.createGain(),d=28/Math.sqrt(r),pk=vel*(i?.5/(i*.7+.5):1);
+  o.frequency.value=f*r*(1+(Math.random()-.5)*.01);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(pk*.4,t+.03);g.gain.linearRampToValueAtTime(pk,t+.6+i*.15);g.gain.exponentialRampToValueAtTime(.0001,t+d);
+  o.connect(g);g.connect(out);o.start(t);o.stop(t+d+.1)});
+ const n=ctx.createBufferSource(),lp=ctx.createBiquadFilter(),ng=ctx.createGain();n.buffer=noiseBuf('pink');lp.type='lowpass';lp.frequency.value=900;
+ ng.gain.setValueAtTime(0,t);ng.gain.linearRampToValueAtTime(vel*.5,t+.4);ng.gain.exponentialRampToValueAtTime(.0001,t+6);n.connect(lp);lp.connect(ng);ng.connect(out);n.start(t);n.stop(t+6.2);
+}
+function rim(f){
+ const a=audio(),{ctx}=a,t=ctx.currentTime,g=ctx.createGain(),os=[];
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.16,t+1.4);g.connect(a.inst);
+ [[1,1],[2.76,.18],[1.003,.6]].forEach(([r,am])=>{const o=ctx.createOscillator(),og=ctx.createGain();o.frequency.value=f*r;og.gain.value=am;o.connect(og);og.connect(g);o.start();os.push(o)});
+ const l=ctx.createOscillator(),lg=ctx.createGain();l.frequency.value=3.2;lg.gain.value=.05;l.connect(lg);lg.connect(g.gain);l.start();os.push(l);
+ return()=>{const t=ctx.currentTime;g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(g.gain.value,t);g.gain.linearRampToValueAtTime(0,t+2.5);setTimeout(()=>os.forEach(o=>o.stop()),2700)};
+}
+
+/* plucked strings (Karplus-Strong), pads, drums, weather */
+const KS={};
+function ksBuf(f,dur,damp,soft){const k=Math.round(f*10)+'|'+dur+'|'+damp+'|'+soft;if(KS[k])return KS[k];
+ const {ctx}=A,sr=ctx.sampleRate,n=Math.floor(sr*dur),b=ctx.createBuffer(1,n,sr),d=b.getChannelData(0),N=Math.max(2,Math.round(sr/f)),r=new Float32Array(N);
+ let lp=0;for(let i=0;i<N;i++){lp+=(1-soft)*((Math.random()*2-1)-lp);r[i]=lp}
+ let q=0;for(let i=0;i<n;i++){const nx=(q+1)%N,y=r[q];d[i]=y;r[q]=damp*.5*(y+r[nx]);q=nx}
+ let m=0;for(let i=0;i<Math.min(n,N*4);i++)m=Math.max(m,Math.abs(d[i]));if(m)for(let i=0;i<n;i++)d[i]/=m;
+ return KS[k]=b}
+function pluck(out,f,vel=.3,o={}){
+ const {ctx}=A,t=ctx.currentTime+.01,s=ctx.createBufferSource(),g=ctx.createGain(),p=ctx.createStereoPanner(),lp=ctx.createBiquadFilter();
+ s.buffer=ksBuf(f,o.dur||3,o.damp||.996,o.soft??.3);lp.type='lowpass';lp.frequency.value=o.lp||5000;g.gain.value=vel;p.pan.value=o.pan??(Math.random()-.5)*.5;
+ if(o.bend){s.playbackRate.setValueAtTime(1,t+.18);s.playbackRate.linearRampToValueAtTime(o.bend,t+.5)}
+ if(o.buzz){const ws=ctx.createWaveShaper(),c=new Float32Array(512),dg=ctx.createGain();for(let i=0;i<512;i++)c[i]=Math.tanh((i/255.5-1)*2.5);ws.curve=c;dg.gain.value=o.buzz;s.connect(ws);ws.connect(dg);dg.connect(lp)}
+ s.connect(lp);lp.connect(g);g.connect(p);p.connect(out);s.start(t);s.stop(t+(o.dur||3));
+}
+function phrases(sc,scale,base,o){
+ let idx=Math.floor(scale.length/2);
+ const go=()=>{if(sc.dead)return;const n=3+Math.floor(Math.random()*4);let t=0;
+  for(let i=0;i<n;i++){idx=Math.max(0,Math.min(scale.length-1,idx+pick([-2,-1,-1,0,1,1,2])));const f=base*scale[idx],bend=Math.random()<(o.bendP||0)?1.0595:0;
+   sc.timers.push(setTimeout(()=>{if(!sc.dead)pluck(sc.out,f,o.vel,{...o,bend})},t*1000));t+=o.gap[0]+Math.random()*(o.gap[1]-o.gap[0])}
+  sc.timers.push(setTimeout(go,(t+o.rest[0]+Math.random()*(o.rest[1]-o.rest[0]))*1000))};
+ sc.timers.push(setTimeout(go,(o.first||3)*1000));
+}
+function tanpura(sc,sa,lvl){const seq=[sa*.75,sa,sa,sa/2];let i=0;every(sc,1.05,1.2,()=>{pluck(sc.out,seq[i%4],lvl,{dur:5,damp:.9992,soft:.55,buzz:.35,lp:3000,pan:(i%4-1.5)*.2});i++},.2)}
+function pad(sc,lvl,cut=900){
+ const {ctx}=A,f=ctx.createBiquadFilter(),g=ctx.createGain(),vs=[];f.type='lowpass';f.frequency.value=cut;g.gain.value=lvl;f.connect(g);g.connect(sc.out);lfo(sc,f.frequency,.05,cut*.4);
+ return ch=>ch.forEach((fr,i)=>{if(!vs[i])vs[i]=[-7,7].map(dt=>{const o=ctx.createOscillator(),og=ctx.createGain();o.type='sawtooth';o.detune.value=dt;o.frequency.value=fr;og.gain.value=.12;o.connect(og);og.connect(f);o.start();sc.nodes.push(o);return o});
+  else vs[i].forEach(o=>o.frequency.setTargetAtTime(fr,ctx.currentTime,1.2))});
+}
+function drum(out,low,vel=.2){
+ const {ctx}=A,t=ctx.currentTime+.01;
+ if(low){const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.setValueAtTime(110,t);o.frequency.exponentialRampToValueAtTime(48,t+.25);g.gain.setValueAtTime(vel,t);g.gain.exponentialRampToValueAtTime(.0001,t+.9);o.connect(g);g.connect(out);o.start(t);o.stop(t+1)}
+ else{const n=ctx.createBufferSource(),bp=ctx.createBiquadFilter(),g=ctx.createGain();n.buffer=noiseBuf('white');bp.type='bandpass';bp.frequency.value=1800;bp.Q.value=1.2;g.gain.setValueAtTime(vel*.45,t);g.gain.exponentialRampToValueAtTime(.0001,t+.12);n.connect(bp);bp.connect(g);g.connect(out);n.start(t);n.stop(t+.15)}
+}
+function wind(sc,lvl){const {ctx}=A,s=ctx.createBufferSource(),bp=ctx.createBiquadFilter(),g=ctx.createGain();s.buffer=noiseBuf('pink');s.loop=true;bp.type='bandpass';bp.frequency.value=500;bp.Q.value=.8;g.gain.value=lvl*.6;s.connect(bp);bp.connect(g);g.connect(sc.out);s.start();sc.nodes.push(s);lfo(sc,bp.frequency,.05,300);lfo(sc,g.gain,.04,lvl*.4)}
+function rain(sc,lvl){const {ctx}=A,s=ctx.createBufferSource(),hp=ctx.createBiquadFilter(),lp=ctx.createBiquadFilter(),g=ctx.createGain();s.buffer=noiseBuf('white');s.loop=true;hp.type='highpass';hp.frequency.value=900;lp.type='lowpass';lp.frequency.value=6500;g.gain.value=lvl;s.connect(hp);hp.connect(lp);lp.connect(g);g.connect(sc.out);s.start();sc.nodes.push(s)}
+function rimTone(out,f,dur){const {ctx}=A,t=ctx.currentTime,g=ctx.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.07,t+dur*.4);g.gain.linearRampToValueAtTime(0,t+dur);g.connect(out);
+ [[1,1],[2.76,.15],[1.004,.6]].forEach(([r,a])=>{const o=ctx.createOscillator(),og=ctx.createGain();o.frequency.value=f*r;og.gain.value=a;o.connect(og);og.connect(g);o.start(t);o.stop(t+dur+.1)})}
+
+/* ---------- illustrated scenes ---------- */
+function sceneOld(k,p){
+ const g=(id,a,b)=>`<linearGradient id="${p}${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
+ let s='';
+ if(k==='himalaya'){
+  const fl=[];for(let i=1;i<14;i++){const t=i/14,x=(1-t)**2*30+2*(1-t)*t*130+t*t*230,y=(1-t)**2*150+2*(1-t)*t*178+t*t*146;fl.push(`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="7" height="9" fill="${['#3b6fb6','#f4f1e8','#c0392b','#2e8b57','#e2b53b'][i%5]}"/>`)}
+  s=`<defs>${g('a','#0f3f4a','#a8d6cc')}</defs><rect width="400" height="250" fill="url(#${p}a)"/><circle cx="300" cy="78" r="24" fill="#fdf3dc"/>
+  <path d="M0 170 L70 95 L110 130 L170 58 L230 125 L280 88 L340 140 L400 104 V250 H0Z" fill="#5f8f93"/>
+  <path d="M150 80 L170 58 L190 82 L180 78 L171 87 L161 77Z M264 104 L280 88 L296 106 L286 101 L279 108Z M54 112 L70 95 L85 110 L75 106 L68 113Z" fill="#f4fbfa"/>
+  <path d="M0 200 Q60 150 120 175 T240 165 T400 182 V250 H0Z" fill="#2f6066"/>
+  <path d="M30 150 Q130 178 230 146" stroke="#e8ddc8" stroke-width="1" fill="none"/>${fl.join('')}
+  <path d="M0 226 Q100 196 200 216 T400 206 V250 H0Z" fill="#163c41"/>`}
+ if(k==='raga'){
+  s=`<defs>${g('a','#f08a4b','#fde2a6')}${g('b','#e07b4a','#7d2f22')}</defs><rect width="400" height="250" fill="url(#${p}a)"/>
+  <circle cx="200" cy="150" r="46" fill="#fff1c9"/>
+  <path d="M0 160 H38 V140 Q54 112 70 140 V160 H108 V128 Q129 90 150 128 V160 H170 V118 Q200 58 230 118 V160 H250 V128 Q271 90 292 128 V160 H330 V140 Q346 112 362 140 V160 H400 V166 H0Z" fill="#a84a30"/>
+  <rect x="198" y="50" width="4" height="18" fill="#a84a30"/>
+  <rect y="165" width="400" height="85" fill="url(#${p}b)"/>
+  ${[0,1,2,3,4,5].map(i=>`<rect x="${160+i*6}" y="${173+i*12}" width="${80-i*12}" height="3" rx="1.5" fill="#fff1c9" opacity="${(.8-i*.11).toFixed(2)}"/>`).join('')}
+  <path d="M56 206 Q90 218 132 206 L125 213 Q92 221 63 213Z" fill="#3d150c"/><path d="M94 206 V182 L110 203Z" fill="#3d150c"/>`}
+ if(k==='lake'){
+  s=`<defs>${g('a','#34456a','#f2b9a0')}${g('b','#3a3f63','#1d2140')}</defs><rect width="400" height="250" fill="url(#${p}a)"/><circle cx="110" cy="62" r="13" fill="#fff4e4"/>
+  <g id="${p}m"><path d="M0 160 L60 110 L100 135 L160 80 L215 130 L265 100 L330 140 L400 115 V160Z" fill="#5a5c82"/><path d="M0 160 L40 140 L90 150 L150 125 L210 150 L290 132 L350 150 L400 140 V160Z" fill="#383b60"/></g>
+  <rect y="160" width="400" height="90" fill="url(#${p}b)"/><use href="#${p}m" transform="translate(0 320) scale(1 -1)" opacity=".3"/>
+  ${[0,1,2,3].map(i=>`<rect x="${88+i*5}" y="${176+i*16}" width="${44-i*10}" height="2" rx="1" fill="#fff4e4" opacity="${(.6-i*.12).toFixed(2)}"/>`).join('')}`}
+ if(k==='desert'){
+  const cam=[120,146,172,198].map((x,i)=>`<use href="#${p}c" transform="translate(${x} ${147+i*1.2}) scale(.9)"/>`).join('');
+  s=`<defs>${g('a','#8c2a1b','#f6a95c')}<path id="${p}c" d="M0 4 L4 3 L6 6 L7 9 Q10 3 14 6 Q18 2 22 8 L23 12 L22 12 L22 20 L21 20 L20 13 L17 13 L17 20 L16 20 L15 13 L10 13 L10 20 L9 20 L9 13 L8 12 L7 20 L6 20 L6 11 L5 8 L3 5 L0 6Z"/></defs>
+  <rect width="400" height="250" fill="url(#${p}a)"/><circle cx="130" cy="134" r="52" fill="#ffd9a0"/>
+  <path d="M0 160 Q80 128 170 150 T400 140 V250 H0Z" fill="#d2713a"/>
+  <path d="M0 186 Q110 150 220 172 T400 168 V250 H0Z" fill="#a9482a"/>
+  <g fill="#3a140a">${cam}<circle cx="132" cy="146" r="2.4"/><path d="M129.5 148 L134.5 148 L134 153 L130 153Z"/></g>
+  <path d="M0 222 Q140 192 260 214 T400 206 V250 H0Z" fill="#6f2a16"/>`}
+ if(k==='autumn'){
+  const tr=[[60,152,24,'#d9622b','#e8a33d','#b8402a'],[122,160,18,'#e8a33d','#c97a2b','#d9622b'],[300,148,28,'#b8402a','#d9622b','#e8a33d'],[352,166,17,'#c97a2b','#e8a33d','#b8402a'],[232,170,15,'#d9622b','#b8402a','#e8a33d']]
+   .map(([x,y,r,a,b,c])=>`<rect x="${x-2.5}" y="${y-r}" width="5" height="${r*2.2}" fill="#3b2a1f"/><circle cx="${x}" cy="${y-r*1.3}" r="${r}" fill="${a}"/><circle cx="${x-r*.6}" cy="${y-r*.9}" r="${r*.7}" fill="${b}"/><circle cx="${x+r*.6}" cy="${y-r}" r="${r*.65}" fill="${c}"/>`).join('');
+  const lv=[[90,60,'#d9622b'],[180,90,'#e8a33d'],[260,50,'#b8402a'],[330,95,'#e8a33d'],[30,110,'#c97a2b'],[210,130,'#d9622b']].map(([x,y,c],i)=>`<ellipse cx="${x}" cy="${y}" rx="4" ry="2" fill="${c}" transform="rotate(${i*37} ${x} ${y})"/>`).join('');
+  s=`<defs>${g('a','#b9c6c9','#efd9bf')}</defs><rect width="400" height="250" fill="url(#${p}a)"/>
+  <path d="M0 150 Q100 115 200 140 T400 130 V250 H0Z" fill="#a08a62"/>${tr}
+  <path d="M0 200 Q120 175 240 195 T400 190 V250 H0Z" fill="#5c4632"/>${lv}`}
+ return `<svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${s}</svg>`;
+}
+
+const CHAK=['#c0392b','#e67e22','#f1c40f','#27ae60','#2e86c1','#3f3d99','#8e44ad'];
+const hx=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const mix=(a,b,t)=>'#'+hx(a).map((v,i)=>Math.round(v+(hx(b)[i]-v)*t).toString(16).padStart(2,'0')).join('');
+function ridge(base,amp,f,seed){let d=`M0 250 L0 ${base}`;for(let x=0;x<=400;x+=8){const y=base+amp*(Math.sin(x*f+seed)+.5*Math.sin(x*f*2.3+seed*1.7)+.25*Math.sin(x*f*5.1+seed*.3));d+=` L${x} ${y.toFixed(1)}`}return d+' L400 250Z'}
+function starsSvg(n,seed,h=150){let r=seed;const rnd=()=>(r=(r*9301+49297)%233280)/233280;let o='';for(let i=0;i<n;i++)o+=`<circle cx="${(rnd()*400).toFixed(1)}" cy="${(rnd()*h).toFixed(1)}" r="${(rnd()*1.1+.3).toFixed(2)}" fill="#fff" opacity="${(rnd()*.6+.3).toFixed(2)}"/>`;return o}
+const BOWLP=p=>`<path d="M8 20 C10 58 32 68 60 68 C88 68 110 58 112 20 Z" fill="url(#${p}m)"/><path d="M84 24 C86 50 76 62 60 66 C80 64 102 54 106 24 Z" fill="#000" opacity=".18"/><ellipse cx="60" cy="20" rx="52" ry="11" fill="#e2c07e"/><ellipse cx="60" cy="21" rx="45" ry="8" fill="#000" opacity=".42"/><path d="M14 26 C18 44 28 54 40 60" stroke="#fff" stroke-opacity=".35" stroke-width="2" fill="none"/>`;
+const METAL=p=>`<linearGradient id="${p}m" x1="0" x2="1"><stop offset="0" stop-color="#ecd08f"/><stop offset=".45" stop-color="#b88a43"/><stop offset="1" stop-color="#5d3f17"/></linearGradient>`;
+function cairn(){return `<path d="M0 250 L0 214 Q200 198 400 214 L400 250Z" fill="#d8d0bb"/><ellipse cx="200" cy="222" rx="42" ry="5" fill="#000" opacity=".14"/>`+[[200,212,30,9,'#5b6b6a'],[201,197,23,8,'#7c8b89'],[199,184,17,7,'#5f6f6d'],[200,173,12,6,'#8d9b98'],[200,164,8,5,'#667573']].map(([x,y,rx,ry,c])=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${c}"/><ellipse cx="${x-rx*.3}" cy="${y-ry*.35}" rx="${rx*.45}" ry="${ry*.3}" fill="#fff" opacity=".12"/>`).join('')}
+const SPEC={
+ calm:{sky:['#2c6870','#f2c7a2'],orb:[285,140,26,'#fff0d8'],r:['#4a8486','#336c6f','#22575a'],water:'#1d4a4e',amp:10},
+ sleep:{sky:['#0a0f24','#2a3460'],orb:[120,70,18,'#f4efe1'],crescent:1,stars:60,r:['#262f5a','#1b2348','#131a38'],water:'#0f1530',amp:9},
+ dream:{sky:['#3b2b4f','#e0a3ad'],orb:[300,80,20,'#fff1ee'],r:['#8a6a8f','#6a4e72','#4b3656'],amp:16,clouds:1},
+ manifest:{sky:['#f2a04a','#fde6b2'],orb:[200,150,48,'#fff6dc'],r:['#d98b3e','#b8662a','#8a4418','#5e2c0e'],amp:12},
+ anchor:{sky:['#8fbcb8','#efeee2'],orb:[90,80,16,'#ffffff'],r:['#a9c7c2','#86aaa5'],water:'#6f9a96',amp:6,x:cairn},
+ box:{sky:['#1d4a53','#8cc1b7'],r:['#2f6670','#214f58'],water:'#183e45',amp:5,x:()=>`<rect x="150" y="50" width="100" height="100" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="1.6"/><circle cx="150" cy="150" r="4" fill="#fff"/>`},
+ safe:{sky:['#f2cf98','#fff4da'],orb:[200,118,34,'#fffaf0'],r:['#9fb08a','#6f8a62','#4c6a45','#2f4a2e'],amp:14,x:()=>`<path d="M176 250 Q214 226 194 206 T204 176 L207 174 Q216 180 212 206 T244 250Z" fill="#fff4da" opacity=".85"/>`+[[40,212,34],[72,222,42],[330,214,38],[364,228,44]].map(([x,y,h])=>`<path d="M${x} ${y-h} L${x+h*.32} ${y} L${x-h*.32} ${y}Z" fill="#22381f"/>`).join('')},
+ timeline:{sky:['#262b56','#f29e7a'],orb:[200,140,22,'#ffe1c6'],r:['#4a3f6a','#352f55'],amp:6,x:()=>`<path d="M197 150 L203 150 L300 250 L100 250Z" fill="#1e1a33"/>`+[0,1,2,3,4,5,6].map(i=>{const t=i/6,y=152+t*t*96;return `<rect x="${(199-t*2.5).toFixed(1)}" y="${y.toFixed(1)}" width="${(2+t*5).toFixed(1)}" height="${(1+t*6).toFixed(1)}" fill="#f2c9a8"/>`}).join('')},
+ body:{sky:['#101833','#3a4878'],orb:[300,60,14,'#f6f0e0'],crescent:1,stars:40,r:['#2d3a66','#222d52','#18203d'],amp:20,f:.012},
+ future:{sky:['#f79d55','#ffe1ad'],orb:[110,120,30,'#fff2d6'],r:['#e08a4e','#b9663a'],amp:8,x:()=>`<path d="M120 250 L230 70 L340 250Z" fill="#7a3d22"/><path d="M230 70 L340 250 L290 250Z" fill="#000" opacity=".15"/><path d="M230 70 L262 122 L248 116 L238 128 L226 114 L212 124 L204 112Z" fill="#fff4e2"/><path d="M230 70 V44" stroke="#3a1a0c" stroke-width="2"/><path d="M230 44 L250 50 L230 56Z" fill="#c0392b"/><path d="M0 250 L0 205 Q100 185 200 218 T400 208 V250Z" fill="#5a2a14"/>`}
+};
+function gen(k,p,g){
+ const S=SPEC[k];let s=`<defs>${g('a',S.sky[0],S.sky[1])}</defs><rect width="400" height="250" fill="url(#${p}a)"/>`;
+ if(S.stars)s+=starsSvg(S.stars,k.length*977);
+ if(S.orb){const [x,y,r,c]=S.orb;s+=`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;if(S.crescent)s+=`<circle cx="${x+r*.45}" cy="${y-r*.3}" r="${r*.9}" fill="${mix(S.sky[0],S.sky[1],(y-r*.3)/250)}"/>`}
+ if(S.clouds)s+=[[80,70,60,9],[262,112,84,11],[150,40,40,6]].map(([x,y,rx,ry])=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="#fff" opacity=".22"/>`).join('');
+ const n=S.r.length,top=S.water?118:112,bot=S.water?152:205;
+ S.r.forEach((c,i)=>{s+=`<path d="${ridge(top+(bot-top)*i/Math.max(1,n-1),(S.amp||12)*(1-i*.12),(S.f||.02)*(1+i*.35),i*2.1+k.length)}" fill="${c}"/>`});
+ if(S.water){s+=`<rect y="163" width="400" height="87" fill="${S.water}"/>`;if(S.orb){const [x,,r,c]=S.orb;s+=[0,1,2,3].map(i=>`<rect x="${(x-r*(1-i*.2)).toFixed(1)}" y="${170+i*13}" width="${(2*r*(1-i*.2)).toFixed(1)}" height="2" rx="1" fill="${c}" opacity="${(.6-i*.12).toFixed(2)}"/>`).join('')}}
+ if(S.x)s+=S.x(p);return s;
+}
+function custom(k,p,g){
+ if(k==='bath')return `<defs>${g('a','#1c3a3f','#0d1f22')}${METAL(p)}</defs><rect width="400" height="250" fill="url(#${p}a)"/><rect y="192" width="400" height="58" fill="#2a1d14"/><ellipse cx="200" cy="196" rx="120" ry="9" fill="#000" opacity=".35"/><g transform="translate(110 92) scale(1.5)">${BOWLP(p)}</g><g transform="translate(290 152) scale(.58)">${BOWLP(p)}</g><g transform="rotate(-8 105 186)"><rect x="70" y="183" width="72" height="5" rx="2.5" fill="#7a5532"/><ellipse cx="66" cy="186" rx="9" ry="7" fill="#3b2a1c"/></g>`;
+ if(k==='rise')return `<defs>${g('a','#0f0d18','#2a2030')}</defs><rect width="400" height="250" fill="url(#${p}a)"/>${starsSvg(50,77,250)}<path d="M200 230 V30" stroke="#fff" stroke-opacity=".18"/>`+CHAK.map((c,i)=>{const y=218-i*29,r=11-i*.6;return `<circle cx="200" cy="${y}" r="${r*2.2}" fill="${c}" opacity=".18"/><circle cx="200" cy="${y}" r="${r}" fill="${c}"/>`}).join('');
+ if(k==='gongs')return `<defs>${g('a','#1d1613','#33241b')}<radialGradient id="${p}g" cx=".42" cy=".38" r=".7"><stop offset="0" stop-color="#f0d08e"/><stop offset=".55" stop-color="#b07f3c"/><stop offset="1" stop-color="#4f3315"/></radialGradient></defs><rect width="400" height="250" fill="url(#${p}a)"/><rect y="214" width="400" height="36" fill="#140e0b"/><rect x="104" y="40" width="10" height="176" fill="#5a3a22"/><rect x="286" y="40" width="10" height="176" fill="#5a3a22"/><rect x="92" y="32" width="216" height="12" rx="3" fill="#6b4529"/><path d="M170 44 L184 62 M230 44 L216 62" stroke="#c9b48a" stroke-width="1.2"/><circle cx="200" cy="132" r="72" fill="url(#${p}g)"/>`+[58,44,30,14].map(r=>`<circle cx="200" cy="132" r="${r}" fill="none" stroke="#3b250f" stroke-opacity=".35"/>`).join('')+`<circle cx="200" cy="132" r="9" fill="#5a3a18"/><g transform="rotate(28 320 190)"><rect x="300" y="150" width="5" height="70" rx="2.5" fill="#7a5532"/><ellipse cx="302.5" cy="148" rx="11" ry="10" fill="#8f2f22"/></g>`;
+ if(k==='chimes')return `<defs>${g('a','#cfe0e3','#f3ecdf')}<linearGradient id="${p}t" x1="0" x2="1"><stop offset="0" stop-color="#9aa6ab"/><stop offset=".4" stop-color="#f4f7f8"/><stop offset="1" stop-color="#7d888d"/></linearGradient></defs><rect width="400" height="250" fill="url(#${p}a)"/><path d="M0 250 L0 214 Q200 196 400 216 L400 250Z" fill="#b9c8b4"/><path d="M200 0 V40" stroke="#6b5a48"/><rect x="132" y="40" width="136" height="9" rx="4" fill="#7a5a3c"/>`+[60,82,104,92,74,56].map((h,i)=>{const x=146+i*22;return `<path d="M${x+3} 49 V62" stroke="#6b5a48" stroke-width=".8"/><rect x="${x}" y="62" width="7" height="${h}" rx="3.5" fill="url(#${p}t)"/>`}).join('')+`<path d="M200 49 V150" stroke="#6b5a48" stroke-width=".8"/><circle cx="200" cy="152" r="7" fill="#7a5a3c"/><path d="M200 159 V178" stroke="#6b5a48" stroke-width=".8"/><path d="M193 178 H207 L200 200Z" fill="#c98a5a"/>`;
+ if(k.startsWith('tone:')){const f=+k.slice(5),h=Math.round(Math.log2(f/174)/Math.log2(1111/174)*290),n=Math.min(11,4+Math.round(Math.log2(f/100)*2));
+  return `<defs><linearGradient id="${p}a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="hsl(${h} 32% 12%)"/><stop offset="1" stop-color="hsl(${h} 38% 26%)"/></linearGradient></defs><rect width="400" height="250" fill="url(#${p}a)"/>`+Array.from({length:n},(_,i)=>`<circle cx="200" cy="125" r="${14+i*14}" fill="none" stroke="hsl(${h} 70% 78%)" stroke-opacity="${(.85-i*.07).toFixed(2)}" stroke-width="${i?1:2}"/>`).join('')+`<circle cx="200" cy="125" r="6" fill="hsl(${h} 70% 82%)"/>`}
+ return '';
+}
+const PHOTO={calm:1,sleep:1,dream:1,himalaya:1,desert:1,manifest:1,raga:1,lake:1,autumn:1,anchor:1,box:1,safe:1,timeline:1,body:1,future:1,bath:1,rise:1,gongs:1,chimes:1};
+const PAL={manifest:['#7a3d16','#fde6b2'],raga:['#5e2318','#f08a4b'],lake:['#1d2140','#f2b9a0'],autumn:['#2e2119','#e8a33d'],anchor:['#2f4846','#cfe0dc'],box:['#123238','#8cc1b7'],safe:['#24381f','#f2cf98'],timeline:['#1e2248','#f29e7a'],body:['#0c1229','#4a5a90'],future:['#4a210f','#f79d55'],bath:['#0d1f22','#b88a43'],rise:['#120f1c','#7a3f96'],gongs:['#1d1613','#b07f3c'],chimes:['#55636a','#eef0ea']};
+function sceneSvg(k,p){
+ if(PHOTO[k])return `<img src="imgs/${k}.jpg" alt="" loading="lazy" decoding="async">`;
+ if(PAL[k]){const [a,b]=PAL[k];return `<svg viewBox="0 0 400 250" preserveAspectRatio="none" aria-hidden="true"><defs><radialGradient id="${p}r" cx=".72" cy=".22" r="1"><stop offset="0" stop-color="${b}"/><stop offset=".85" stop-color="${a}"/></radialGradient></defs><rect width="400" height="250" fill="url(#${p}r)"/></svg>`}
+ const g=(id,a,b)=>`<linearGradient id="${p}${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
+ return `<svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${SPEC[k]?gen(k,p,g):custom(k,p,g)}</svg>`;
+}
+/* ---------- content ---------- */
+const TR=[
+ {id:'calm',w:'calm',name:L('רוגע'),sub:L('גלי אלפא 10 הרץ · כיוון 432'),meta:L('ללא הגבלה'),
+  desc:L('מצב ערני ורגוע, כמו הרגע שאחרי נשימה עמוקה. רחש גלים עדין, דרון חם וקערות שמתנגנות לאט. מתאים לעבודה שקטה, קריאה או מנוחה באמצע היום.'),
+  run(sc){drone(sc,108,.1);binaural(sc,216,10,.045);noise(sc,'pink',.05,true);every(sc,7,13,()=>bowl(sc.out,pick([216,243,288,324]),.22,18),2)}},
+ {id:'sleep',w:'sleep',name:L('שינה'),sub:L('גלי דלתא 2.5 הרץ · 174 הרץ'),meta:L('מומלץ עם כיבוי אוטומטי'),
+  desc:L('רעש חום עמוק כמו גשם רחוק, דרון נמוך מאוד וקערה בודדת פעם בכמה עשרות שניות. הצליל דועך בהדרגה לפני הכיבוי כדי לא להעיר.'),
+  run(sc){drone(sc,87,.11);binaural(sc,174,2.5,.04);noise(sc,'brown',.11,true);every(sc,20,34,()=>bowl(sc.out,pick([87,130.5,174]),.17,24),6)}},
+ {id:'dream',w:'dream',name:L('חלימה'),sub:L('גלי תטא 6 הרץ · 639 הרץ'),meta:L('לפני השינה'),
+  desc:L('המעבר שבין ערות לשינה, שם הדימויים מתחילים לזרום. פעמונים גבוהים ונדירים מעל משטח צליל רך. מתאים לדמיון מודרך ולכוונה לחלום ברור.'),
+  run(sc){drone(sc,142.5,.085);binaural(sc,213,6,.04);noise(sc,'pink',.022);every(sc,5,11,()=>chime(sc.out,pick([639,852,958,1278]),.05),3);every(sc,22,36,()=>bowl(sc.out,285,.15,22),9)}},
+ {id:'manifest',w:'manifest',name:L('זימון מציאות'),sub:L('7.83 הרץ (תהודת שומאן) · 528 הרץ'),meta:L('בוקר או לפני תרגול'),
+  desc:L('צליל בהיר ומרומם לעבודה עם כוונה ומטרה. קערות במשפחת 528, פעמונים מוזהבים ודופק איטי של 7.83 הרץ. טוב לשילוב עם מדיטציית "העצמי שכבר הגשים".'),
+  run(sc){drone(sc,132,.09);binaural(sc,264,7.83,.04);noise(sc,'pink',.015);every(sc,6,12,()=>bowl(sc.out,pick([264,396,528]),.22,18),1.5);every(sc,9,16,()=>chime(sc.out,pick([1056,792,1188]),.04),5)}}
+];
+const MU=[
+ {id:'tibet',w:'calm',scene:'himalaya',len:60,name:L('קערות טיבטיות'),sub:L('ניקוי אנרגיה · 60 דקות'),
+  desc:L('שכבות צפופות של קערות נמוכות, צליל מתמשך שעולה ויורד ודרון עמוק. מסע ארוך לניקוי והרפיה, מתאים לשכיבה, ליוגה ולטיפול.'),
+  run(sc){drone(sc,65.4,.07);every(sc,2.2,4,()=>bowl(sc.out,pick([65.4,98,130.8,146.8,174.6,196]),.2,26),.5);every(sc,18,30,()=>rimTone(sc.out,pick([130.8,174.6]),14),8)}},
+ {id:'raga',w:'manifest',scene:'raga',len:45,name:L('ראגה למיקוד'),sub:L('סיטאר, טנפורה ותטא 4 הרץ · 45 דקות'),
+  desc:L('טנפורה מזמזמת ברקע ומשפטים קצרים של סיטאר בסולם פנטטוני הודי, עם שכבת תטא עדינה. לעבודה עמוקה, לכתיבה וללימוד, ולמנוחה מעומס של מסכים.'),
+  run(sc){const sa=138.6;tanpura(sc,sa,.16);binaural(sc,sa,4,.03);phrases(sc,[1,9/8,5/4,3/2,5/3,2,9/4,5/2,3],sa*2,{vel:.2,dur:3,damp:.997,soft:.1,buzz:.4,lp:4500,gap:[.35,1.1],rest:[3,7],bendP:.25,first:6})}},
+ {id:'peace',w:'dream',scene:'lake',len:30,name:L('שלווה פנימית'),sub:L('משטחי צליל ופסנתר בכיוון 432 · 30 דקות'),
+  desc:L('אקורדים רכים שמתחלפים לאט ותווי פסנתר בודדים. מוזיקה חמה ומלודית לרגעי שקט, לאיזון רגשי ולסוף היום.'),
+  run(sc){const k=432/440,set=pad(sc,.045,800),CH=[[146.8,185,220,277.2],[123.5,146.8,185,220],[98,123.5,146.8,185],[110,146.8,164.8,220]].map(c=>c.map(f=>f*k));let i=0;set(CH[0]);every(sc,12,14,()=>set(CH[++i%4]),12);phrases(sc,[1,9/8,5/4,3/2,5/3,2,9/4],293.7*k,{vel:.16,dur:4,damp:.998,soft:.75,lp:2400,gap:[.8,1.8],rest:[4,9],first:5})}},
+ {id:'caravan',w:'desert',scene:'desert',len:60,name:L('שיירה במדבר'),sub:L('רוח, עוד וסולם חיג\'אז · 60 דקות'),
+  desc:L('מסע איטי בין דיונות בשקיעה. רוח מדבר, עוד שמנגן בסולם המזרחי חיג\'אז ותוף מסגרת רחוק. לקריאה, למחשבה ולמדיטציה בתנועה.'),
+  run(sc){drone(sc,73.4,.06);wind(sc,.06);const pat=[1,0,0,2,0,2,0,0];let q=0;every(sc,.6,.6,()=>{const v=pat[q++%8];if(v)drum(sc.out,v===1,.18)},8);phrases(sc,[1,16/15,5/4,4/3,3/2,8/5,16/9,2,32/15],146.8,{vel:.22,dur:3,damp:.995,soft:.25,buzz:.25,lp:3200,gap:[.3,.9],rest:[4,9],bendP:.15,first:4})}},
+ {id:'autumn',w:'autumn',scene:'autumn',len:15,name:L('רגע של סתיו'),sub:L('גשם, פסנתר ואקורדים · 15 דקות'),
+  desc:L('הפסקה קצרה באמצע היום. גשם רך, פסנתר ואקורדים חמים, ובסוף דעיכה שקטה. רבע שעה שמחזירה אתכם לעצמכם.'),
+  run(sc){rain(sc,.025);noise(sc,'brown',.04);const set=pad(sc,.04,700),CH=[[110,130.8,164.8,220],[87.3,110,130.8,174.6],[130.8,164.8,196,261.6],[98,123.5,146.8,196]];let i=0;set(CH[0]);every(sc,10,12,()=>set(CH[++i%4]),10);phrases(sc,[1,6/5,4/3,3/2,9/5,2,12/5],220,{vel:.15,dur:4,damp:.998,soft:.8,lp:2200,gap:[.7,1.6],rest:[3,8],first:3})}}
+];
+const PH=[[L('הגעה'),.08],[L('התרחבות'),.3],[L('העמקה'),.7],[L('התייצבות'),.9],[L('דעיכה'),1]];
+const SOLF=[[174,L('הרפיה ותחושת קרקע')],[285,L('רענון ותחושת שלמות')],[396,L('שחרור פחד ואשמה')],[417,L('פתיחות לשינוי')],[432,L('כיוון "טבעי" ונינוח')],[528,L('טרנספורמציה ואהבה')],[639,L('חיבור ומערכות יחסים')],[741,L('ביטוי עצמי ופתרונות')],[852,L('אינטואיציה')],[963,L('חיבור רוחני')],[1111,L('"תדר המלאכים" במסורת הניו־אייג\'')]];
+
+const box=()=>{const s=[[12,L('נשימה מרובעת. ננשום בקצב של ארבע: שאיפה, החזקה, נשיפה, החזקה. עקבו אחרי העיגול.')]];for(let i=0;i<14;i++)s.push([4,L('שאיפה'),'in'],[4,L('החזקה'),'hold'],[4,L('נשיפה'),'out'],[4,L('החזקה'),'rest']);s.push([15,L('חזרו לנשימה טבעית. שימו לב לשקט שנוצר.')]);return s};
+const MEDS=[
+ {id:'anchor',w:'calm',bg:'calm',name:L('עוגן של שקט'),tag:L('NLP · עיגון'),steps:[
+  [25,L('מצאו תנוחה נוחה. אפשר לעצום עיניים, או להניח למבט לנוח על נקודה אחת.')],
+  [30,L('קחו שלוש נשימות איטיות. בכל נשיפה הכתפיים יורדות עוד קצת.')],
+  [40,L('היזכרו ברגע שבו הרגשתם שקט אמיתי. רגע אחד, מסוים. איפה הייתם?')],
+  [40,L('היכנסו לתוך הרגע. ראו את מה שראיתם אז, שמעו את מה ששמעתם, הרגישו את האוויר על העור.')],
+  [35,L('שימו לב איפה בגוף יושבת תחושת השקט. תנו לה לגדול ולהתבהר.')],
+  [30,L('כשהתחושה בשיאה, הצמידו בעדינות את האגודל לאצבע המורה. החזיקו, ושחררו.')],
+  [25,L('נקו את המסך הפנימי. חשבו לרגע על משהו ניטרלי, כמו צבע הדלת בבית.')],
+  [40,L('עכשיו בדקו: הצמידו שוב את האגודל והמורה. שימו לב איך השקט חוזר מעצמו.')],
+  [40,L('חזרו על העיגון עוד שלוש פעמים, בכל פעם עם רגע שקט אחר. העוגן מתחזק.')],
+  [35,L('דמיינו מצב מחר שבו תרצו את השקט הזה. הפעילו שם את העוגן וראו איך הרגע משתנה.')],
+  [25,L('הזיזו את האצבעות, נשמו עמוק ופקחו עיניים כשאתם מוכנים. העוגן נשאר איתכם.')]]},
+ {id:'box',w:'calm',bg:'calm',name:L('נשימה מרובעת'),tag:L('נשימה · לפני מצב מלחיץ'),steps:box()},
+ {id:'safe',w:'dream',bg:'dream',name:L('המקום הבטוח'),tag:L('דמיון מודרך'),steps:[
+  [25,L('התיישבו בנוחות ותנו לנשימה למצוא קצב משלה.')],
+  [30,L('דמיינו שביל רך לפניכם. בכל צעד הגוף נעשה כבד ונינוח יותר.')],
+  [40,L('השביל מוביל למקום שכולו שלכם. אולי חוף, אולי יער, אולי חדר שעוד לא ראיתם.')],
+  [40,L('הביטו סביב. אילו צבעים יש כאן? איך נראה האור? מה אתם שומעים?')],
+  [40,L('געו במשהו במקום: חול, עלה, קיר חמים. הרגישו את המרקם.')],
+  [45,L('כאן שום דבר לא נדרש מכם. רק להיות. הרשו לעצמכם לנוח.')],
+  [35,L('בחרו סימן קטן שיזכיר לכם את המקום: מילה, צבע או צליל.')],
+  [30,L('תוכלו לחזור לכאן בכל עת, דרך הסימן שלכם.')],
+  [25,L('צעדו בחזרה בשביל, לאט. הרגישו את הכיסא, את הרצפה, את החדר.')],
+  [20,L('נשימה עמוקה. פקחו עיניים.')]]},
+ {id:'timeline',w:'dream',bg:'dream',name:L('קו הזמן'),tag:L('NLP · ציר זמן'),steps:[
+  [25,L('נשמו עמוק ודמיינו קו שעליו מסודרים כל הזיכרונות שלכם.')],
+  [35,L('שימו לב לאן נמשך העבר ולאן העתיד. אין כאן נכון או לא נכון.')],
+  [40,L('רחפו מעלה, גבוה מעל הקו, עד שאתם רואים את כולו.')],
+  [35,L('מצאו על הקו את הרגע הנוכחי וסמנו אותו באור.')],
+  [45,L('רחפו מעל העבר אל זיכרון שבו למדתם משהו חשוב. אל תיכנסו אליו, רק הביטו מלמעלה.')],
+  [40,L('אספו מהזיכרון את הלמידה, והשאירו שם את הרגש הכבד. מה הבנתם?')],
+  [40,L('חזרו לרגע הנוכחי ותנו ללמידה להאיר את הקו מכאן והלאה.')],
+  [45,L('רחפו אל העתיד, חצי שנה קדימה. ראו את עצמכם פועלים מתוך הלמידה הזאת.')],
+  [30,L('חזרו לאט לעכשיו, ורדו אל תוך הגוף.')],
+  [20,L('נשימה. תנועה קטנה באצבעות. פקחו עיניים.')]]},
+ {id:'body',w:'sleep',bg:'sleep',name:L('סריקת גוף לשינה'),tag:L('שינה'),steps:[
+  [30,L('שכבו על הגב, הידיים לצד הגוף. תנו למיטה לשאת את כל המשקל.')],
+  [35,L('נשיפה ארוכה דרך הפה. ועוד אחת. היום נגמר.')],
+  [40,L('הביאו את תשומת הלב לכפות הרגליים. הן כבדות, חמימות ונחות.')],
+  [40,L('החום עולה לשוקיים, לברכיים, לירכיים. כל שריר משתחרר.')],
+  [40,L('האגן והגב התחתון שוקעים אל המזרן.')],
+  [40,L('הבטן עולה ויורדת לבד. אין צורך לעשות דבר.')],
+  [40,L('החזה רחב. הכתפיים נופלות הרחק מהאוזניים.')],
+  [40,L('הזרועות, המרפקים וכפות הידיים כבדים כמו חול רטוב.')],
+  [40,L('הלסת נפתחת מעט. הלשון נחה. העפעפיים כבדים.')],
+  [45,L('כל הגוף אחד, שקט וכבד. מחשבות עוברות כמו עננים, ואינכם רודפים אחריהן.')],
+  [60,L('אפשר להירדם עכשיו. הצליל ימשיך ללוות אתכם.')]]},
+ {id:'future',w:'manifest',bg:'manifest',name:L('העצמי שכבר הגשים'),tag:L('זימון מציאות · עתיד מוגשם'),steps:[
+  [25,L('שבו זקוף ונינוח. נשמו אל תוך הבטן.')],
+  [35,L('בחרו מטרה אחת שחשובה לכם עכשיו. נסחו אותה בחיוב, כאילו כבר קרתה.')],
+  [40,L('דמיינו את היום שבו היא הושגה. איפה אתם? מה השעה? מי איתכם?')],
+  [45,L('היכנסו לתמונה וראו דרך העיניים של עצמכם העתידי. הגבירו את הצבעים, קרבו את התמונה.')],
+  [40,L('מה אתם שומעים? מה אתם אומרים לעצמכם? איך נשמע הקול?')],
+  [40,L('הרגישו את התחושה בגוף: איפה היא מתחילה ולאן היא זורמת.')],
+  [45,L('מהעתיד, הביטו לאחור אל היום. מה היה הצעד הראשון שעשיתם?')],
+  [35,L('קחו איתכם את הצעד ואת התחושה, והחזירו אותם אל ההווה.')],
+  [30,L('התחייבו לצעד אחד קטן ב-24 השעות הקרובות.')],
+  [20,L('נשימה עמוקה, ופקחו עיניים.')]]}
+];
+MEDS.forEach(m=>m.len=m.steps.reduce((a,s)=>a+s[0],0));
+
+const NOTES=[[L('דו'),L('שורש')],[L('רה'),L('בטן')],[L('מי'),L('מקלעת')],[L('פה'),L('לב')],[L('סול'),L('גרון')],[L('לה'),L('עין שלישית')],[L('סי'),L('כתר')]];
+const BASE=[130.81,146.83,164.81,174.61,196,220,246.94];
+const JOURNEYS=[
+ {id:'bath',name:L('אמבט קערות'),sub:L('שבע קערות מתנגנות בסדר אקראי מעל דרון נמוך'),run(sc){drone(sc,65.4*tune(),.06);every(sc,2.8,6,()=>bowl(sc.out,pick(BASE)*tune()*pick([1,1,2]),.2,20),.3)}},
+ {id:'rise',name:L('עלייה בצ\'אקרות'),sub:L('מהקערה הנמוכה לגבוהה, 40 שניות לכל אחת'),run(sc){let i=0;drone(sc,65.4*tune(),.05);every(sc,8,8,()=>{const k=Math.floor(i/5)%7;bowl(sc.out,BASE[k]*tune(),.24,18);flash(k);i++},.3)}},
+ {id:'gongs',name:L('גל גונג'),sub:L('גונג עמוק כל 25 שניות, עם רחש נמוך'),run(sc){noise(sc,'brown',.05,true);every(sc,22,28,()=>gong(sc.out),.5)}},
+ {id:'chimes',name:L('פעמוני רוח'),sub:L('פעמונים גבוהים ושקטים, טוב לפתיחה וסגירה'),run(sc){noise(sc,'pink',.02,true);every(sc,4,9,()=>chimes(sc.out,3+Math.floor(Math.random()*4)),.3)}}
+];
+const tune=()=>P.tune==='432'?432/440:1;
+
+const SND={chimes:L('פעמונים'),breath:L('גלים לנשימה'),bath:L('אמבט קערות'),gong:L('גונג'),calm:L('רוגע'),dream:L('חלימה'),sleep:L('שינה'),manifest:L('זימון מציאות'),silence:L('שקט'),tibet:L('קערות טיבטיות'),raga:L('ראגה (סיטאר)'),peace:L('שלווה פנימית'),caravan:L('שיירה במדבר'),autumn:L('רגע של סתיו')};
+const CUE={
+ [L('נחיתה')]:L('הזמינו לשכב או לשבת בנוחות, לכסות בשמיכה ולעצום עיניים. דברו לאט ובקול נמוך.'),
+ [L('נשימה מכוונת')]:L('הנחו נשימה: שאיפה ב-4, נשיפה ב-6. אחרי כמה סבבים תנו לנשימה להיות טבעית.'),
+ [L('אמבט קערות')]:L('נגנו בקערות או השאירו את ההקלטה. אפשר לעבור בין המשתתפים. בלי מילים, הצליל מוביל.'),
+ [L('מסע פנימי')]:L('הזמינו כל משתתף לבחור כוונה: "מה הייתי רוצה לקחת מהמפגש?". אחר כך שקט.'),
+ [L('גונג')]:L('הודיעו מראש שיגיע צליל עמוק וחזק, כדי שאיש לא ייבהל.'),
+ [L('אינטגרציה')]:L('הזמינו לשים לב לתחושות בגוף. בקשו תנועה קטנה באצבעות ובכפות הרגליים.'),
+ [L('חזרה')]:L('ספרו מ-5 עד 1. הזמינו להתהפך על הצד ולקום לאט. מים בהישג יד.'),
+ [L('סריקת גוף')]:L('הובילו את תשומת הלב מכפות הרגליים ועד הראש, אזור אחר אזור.'),
+ [L('שינה עמוקה')]:L('שקט. הצליל ממשיך. העירו בעדינות רק בסוף.')
+};
+const PRE={
+ evening:[L('סדנת ערב · 45 דקות'),[[L('נחיתה'),4,'chimes'],[L('נשימה מכוונת'),5,'breath'],[L('אמבט קערות'),15,'bath'],[L('מסע פנימי'),10,'dream'],[L('גונג'),3,'gong'],[L('אינטגרציה'),5,'calm'],[L('חזרה'),3,'chimes']]],
+ short:[L('מפגש קצר · 20 דקות'),[[L('נחיתה'),2,'chimes'],[L('נשימה מכוונת'),3,'breath'],[L('אמבט קערות'),10,'bath'],[L('אינטגרציה'),3,'calm'],[L('חזרה'),2,'chimes']]],
+ sleep:[L('ערב שינה · 60 דקות'),[[L('נחיתה'),5,'chimes'],[L('סריקת גוף'),15,'sleep'],[L('אמבט קערות'),20,'bath'],[L('שינה עמוקה'),20,'sleep']]]
+};
+const mk=a=>a.map(([n,m,s])=>({n,m,s,cue:CUE[n]||''}));
+let SEGS=Array.isArray(P[SEGK])&&P[SEGK].length?P[SEGK]:mk(PRE.evening[1]);
+
+/* ---------- items ---------- */
+const MDESC={anchor:L('יצירת עוגן גופני לשקט, שאפשר להפעיל בכל רגע במגע של שתי אצבעות.'),box:L('ארבע שניות שאיפה, ארבע החזקה, ארבע נשיפה, ארבע החזקה. מרגיעה את מערכת העצבים לפני מצב מלחיץ.'),safe:L('מסע דמיון אל מקום פנימי שכולו שלכם, ובחירת סימן שיחזיר אתכם אליו בכל עת.'),timeline:L('ריחוף מעל ציר הזמן האישי, איסוף למידה מהעבר והעברתה אל העתיד.'),body:L('הרפיה הדרגתית מכפות הרגליים ועד הראש, וצליל שממשיך ללוות אל השינה.'),future:L('כניסה אל היום שבו המטרה כבר הושגה, ומשם מבט לאחור אל הצעד הראשון.')};
+const ITEMS={};
+TR.forEach(t=>ITEMS['tr:'+t.id]={kind:'tr',id:t.id,title:t.name,sub:t.sub,desc:t.desc,scene:t.id});
+MU.forEach(m=>ITEMS['mu:'+m.id]={kind:'mu',id:m.id,title:m.name,sub:m.sub,desc:m.desc,scene:m.scene,len:m.len*60});
+MEDS.forEach(m=>ITEMS['med:'+m.id]={kind:'med',id:m.id,title:m.name,sub:m.tag+' · '+Math.round(m.len/60)+L(' דק\''),desc:MDESC[m.id],scene:m.id,len:m.len});
+JOURNEYS.forEach(j=>ITEMS['jr:'+j.id]={kind:'jr',id:j.id,title:j.name,sub:j.sub,desc:j.sub,scene:j.id});
+SOLF.forEach(([f,d])=>ITEMS['solf:'+f]={kind:'solf',id:f,title:f+L(' הרץ'),sub:d,desc:d+L('. צליל נקי ורציף עם קערה נמוכה מדי פעם.'),scene:'tone:'+f});
+ITEMS['wk:wk']={kind:'wk',id:'wk',title:L('מפגש סדנה'),sub:L('מצב סדנה'),desc:'',scene:'sleep'};
+const SNDC={chimes:'#e9dcc0',breath:'#9fc9c1',bath:'#d6b26c',gong:'#c49a5c',calm:'#86bdb6',dream:'#dcb0bd',sleep:'#a3acd8',manifest:'#f2b85a',silence:'#9a9a9a',tibet:'#a8d6cc',raga:'#f09a5e',peace:'#f2bba4',caravan:'#df8650',autumn:'#e8a33d'};
+const SCN={chimes:'chimes',breath:'box',bath:'bath',gong:'gongs',silence:'sleep'};
+const segScene=s=>SCN[s]||(MU.find(m=>m.id===s)||{}).scene||s;
+
+/* ---------- state ---------- */
+let tab='frequencies',cur=null,med=null,wk=null,sleepT=null,breath=1,breathT=1,npOpen=false,last=Date.now();
+const PLAY='<path d="M8 5v14l11-7z"/>',PAUSE='<path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/>';
+const setText=(s,t)=>{const e=$(s);if(e&&e.textContent!==t)e.textContent=t};
+
+function stopAll(f=2.5,keep){
+ if(cur&&cur.sc)cur.sc.stop(f);cur=null;med=null;wk=null;clearTimeout(sleepT);
+ try{speechSynthesis.cancel()}catch(e){}
+ if(A&&A.ctx.state==='suspended')A.ctx.resume();
+ breathT=1;if(!keep){closeNP();renderPlayer();markCards()}
+}
+function armTimer(){clearTimeout(sleepT);const m=+$('#tmr').value;if(m&&cur)sleepT=setTimeout(()=>stopAll(25),m*60000)}
+function soundFor(key){
+ const sc=scene(4);
+ if(key==='silence')return sc;
+ const j={chimes:3,bath:0,gong:2}[key];if(j!==undefined){JOURNEYS[j].run(sc);return sc}
+ if(key==='breath'){noise(sc,'pink',.07,true);drone(sc,108,.05);return sc}
+ const t=TR.find(t=>t.id===key)||MU.find(t=>t.id===key);if(t)t.run(sc);return sc;
+}
+function begin(kind,id,sc,x){cur={kind,id,key:kind+':'+id,sc,el:0,paused:false,...x};armTimer()}
+const START={
+ tr:id=>{const sc=scene(4);TR.find(x=>x.id===id).run(sc);begin('tr',id,sc)},
+ mu:id=>{const m=MU.find(x=>x.id===id),sc=scene(20);m.run(sc);begin('mu',id,sc,{len:m.len*60})},
+ solf:id=>{const f=+id,sc=scene(3),{ctx}=A;[[1,.13],[.5,.05],[2,.02]].forEach(([r,a])=>{const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=f*r;g.gain.value=a;o.connect(g);g.connect(sc.out);o.start();sc.nodes.push(o);lfo(sc,g.gain,.12,a*.35)});every(sc,14,20,()=>bowl(sc.out,f/2,.14,20),1);begin('solf',f,sc)},
+ jr:id=>{const sc=scene(2);JOURNEYS.find(x=>x.id===id).run(sc);begin('jr',id,sc)},
+ med:id=>{const m=MEDS.find(x=>x.id===id),sc=soundFor(m.bg);begin('med',id,sc,{len:m.len});med={m,i:-1};chime(sc.out,1319,.07)},
+ wk:()=>{begin('wk','wk',null);wk={i:-1,el:0};wkGo(0)}
+};
+function play(key){
+ const it=ITEMS[key];if(!it)return;stopAll(2.5,true);audio();
+ START[it.kind](it.id);
+ if(it.kind==='med'||it.kind==='wk')openNP();
+ renderPlayer();markCards();
+}
+function wkGo(i){
+ if(i>=SEGS.length){if(cur.sc)chimes(cur.sc.out,6);stopAll(12);if(tab==='workshop')renderView();return}
+ i=Math.max(0,i);const old=cur.sc;if(old){chimes(A.inst,4);old.stop(5)}
+ cur.sc=soundFor(SEGS[i].s);wk.i=i;wk.el=0;renderPlayer();if(tab==='workshop')renderView();
+}
+function togglePause(){if(!cur)return;cur.paused=!cur.paused;if(cur.paused){A.ctx.suspend();try{speechSynthesis.cancel()}catch(e){}}else A.ctx.resume();renderPlayer()}
+
+/* ---------- seek ---------- */
+const canSeek=()=>!!cur&&!!cur.len&&(cur.kind==='mu'||cur.kind==='med');
+let dragging=false;
+function seekTo(sec){
+ if(!canSeek())return;sec=Math.max(0,Math.min(cur.len-2,sec));
+ if(cur.kind==='mu'){
+  clearTimeout(cur.endT);cur.ending=0;
+  const old=cur.sc,m=MU.find(x=>x.id===cur.id),sc=scene(1.2);m.run(sc);old.stop(1);cur.sc=sc;
+ }else if(med){med.i=-1;try{speechSynthesis.cancel()}catch(e){}}
+ cur.el=sec;last=Date.now();syncSeek(true);
+}
+function syncSeek(force){
+ const w=$('#seekw'),ok=canSeek();
+ if(w.hidden===ok)w.hidden=!ok;$('#npback').hidden=$('#npfwd').hidden=!ok;$('#mprw').classList.toggle('can',ok);
+ if(!ok||(dragging&&!force))return;
+ const r=$('#seek'),v=Math.round(cur.el/cur.len*1000);r.value=v;r.style.setProperty('--p',v/10+'%');
+ setText('#seekel',mmss(cur.el));setText('#seeklen',mmss(cur.len));r.setAttribute('aria-valuetext',mmss(cur.el)+L(' מתוך ')+mmss(cur.len));
+}
+$('#seek').addEventListener('input',e=>{if(!canSeek())return;dragging=true;const v=+e.target.value;e.target.style.setProperty('--p',v/10+'%');setText('#seekel',mmss(v/1000*cur.len))});
+$('#seek').addEventListener('change',e=>{dragging=false;if(canSeek())seekTo(+e.target.value/1000*cur.len)});
+$('#seek').addEventListener('keydown',e=>{if(!canSeek())return;const k={ArrowRight:15,ArrowUp:15,ArrowLeft:-15,ArrowDown:-15,PageUp:60,PageDown:-60}[e.key];if(k){e.preventDefault();seekTo(cur.el+k)}else if(e.key==='Home'){e.preventDefault();seekTo(0)}});
+$('#mprw').addEventListener('click',e=>{if(!canSeek())return;const r=e.currentTarget.getBoundingClientRect();seekTo((EN?e.clientX-r.left:r.right-e.clientX)/r.width*cur.len)});
+
+/* ---------- speech ---------- */
+let heVoice=null;
+function voices(){try{heVoice=speechSynthesis.getVoices().find(x=>(EN?/^en/i:/^he|^iw/i).test(x.lang))||null}catch(e){}}
+try{voices();speechSynthesis.onvoiceschanged=voices}catch(e){}
+function say(t){if(!P.voice||!heVoice)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.voice=heVoice;u.lang=heVoice.lang;u.rate=.82;u.pitch=.95;speechSynthesis.speak(u)}catch(e){}}
+
+/* ---------- clock ---------- */
+setInterval(()=>{
+ const now=Date.now(),dt=(now-last)/1000;last=now;if(!cur)return;
+ if(!cur.paused)cur.el+=dt;const el=cur.el;
+ if(med){const st=med.m.steps;let acc=0,i=0;for(;i<st.length;i++){acc+=st[i][0];if(el<acc)break}
+  if(i>=st.length){chimes(cur.sc.out,4);stopAll(10);return}
+  if(i!==med.i){med.i=i;const s=st[i];setText('#npline',s[1]);say(s[1]);breathT=s[2]==='in'||s[2]==='hold'?1.3:1;drawDots()}}
+ if(wk){if(!cur.paused)wk.el+=dt;const s=SEGS[wk.i],left=s.m*60-wk.el;if(left<=0){wkGo(wk.i+1);return}
+  setText('#wkbig',mmss(left));const tot=SEGS.reduce((a,x)=>a+x.m*60,0),done=SEGS.slice(0,wk.i).reduce((a,x)=>a+x.m*60,0)+wk.el;
+  const b=$('#wkbar');if(b)b.style.width=(done/tot*100)+'%';cur.len=tot;cur.el=done}
+ if(cur.kind==='mu'){if(el>=cur.len-40&&!cur.ending){cur.ending=1;const c=cur;c.sc.stop(Math.max(1,c.len-el));c.endT=setTimeout(()=>{if(cur===c)stopAll(1)},Math.max(1,c.len-el)*1000+500)}
+  const ph=PH.findIndex(p=>el/cur.len<p[1]);document.querySelectorAll('#phs button').forEach((x,j)=>x.className=j<ph?'done':j===ph?'on':'')}
+ const t=cur.len?mmss(cur.el)+' / '+mmss(cur.len):mmss(cur.el);setText('#npclock',t);setText('#mclock',t);
+ $('#mpr').style.width=cur.len?Math.min(100,cur.el/cur.len*100)+'%':'0';syncSeek();
+},250);
+
+/* ---------- visual ---------- */
+const cv=$('#cv'),cx=cv.getContext('2d');let W=0,H=0,drawing=false,T=0;
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ro=new ResizeObserver(()=>{const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0)});ro.observe(cv);
+const data=new Uint8Array(512);
+function draw(){
+ if(!npOpen){drawing=false;return}
+ T+=RM?0:.008;
+ if(A&&cur&&!cur.paused)A.an.getByteFrequencyData(data);else data.fill(0);
+ breath+=(breathT-breath)*(med&&med.m.id==='box'?.02:.05);
+ cx.clearRect(0,0,W,H);const c0=W/2,c1=H/2,R=Math.min(W,H)*.32*breath;
+ cx.strokeStyle='#f3efe8';
+ for(let k=0;k<4;k++){cx.globalAlpha=.7-k*.15;cx.lineWidth=k?1:1.4;cx.beginPath();
+  for(let i=0;i<=160;i++){const a=i/160*Math.PI*2,b=Math.floor((i%80)*1.6+k*14)%220,amp=data[b+4]/255;
+   const r=R*(1+k*.1)+amp*R*.22*(1+k*.3)+Math.sin(a*3+T*(1+k*.4)+k)*R*.018*(1+k);
+   const an=a+T*.12*(k%2?-1:1),x=c0+Math.cos(an)*r,y=c1+Math.sin(an)*r;i?cx.lineTo(x,y):cx.moveTo(x,y)}
+  cx.closePath();cx.stroke()}
+ cx.globalAlpha=1;
+ if(RM)setTimeout(()=>requestAnimationFrame(draw),500);else requestAnimationFrame(draw);
+}
+
+/* ---------- player ---------- */
+let npKey=null,miniKey=null;
+function openNP(){npOpen=true;$('#np').hidden=false;document.body.classList.add('lock');npKey=null;renderPlayer();if(!drawing){drawing=true;requestAnimationFrame(draw)}setTimeout(()=>$('#npclose').focus(),50)}
+function closeNP(){npOpen=false;$('#np').hidden=true;$('#np').classList.remove('proj','part');document.body.classList.remove('lock');try{document.fullscreenElement&&document.exitFullscreen()}catch(e){}}
+function drawDots(){const el=$('#dots');if(!el||!med)return;el.innerHTML=med.m.steps.map((s,i)=>`<i class="${i<=med.i?'on':''}"></i>`).join('')}
+function renderPlayer(){
+ const m=$('#mini'),on=cur&&!cur.paused;
+ m.hidden=!cur||npOpen;
+ $('#mpi').innerHTML=$('#nppi').innerHTML=on?PAUSE:PLAY;
+ ['#mplay','#npplay'].forEach(s=>$(s).setAttribute('aria-label',on?L('השהיה'):L('נגינה')));
+ if(!cur){miniKey=null;return}
+ const it=ITEMS[cur.key],sk=wk?segScene(SEGS[wk.i].s):it.scene,ttl=wk?SEGS[wk.i].n:it.title;
+ if(miniKey!==cur.key+sk){miniKey=cur.key+sk;$('#mth').innerHTML=sceneSvg(sk,'mt');setText('#mtt',ttl);setText('#msub',wk?L('מצב סדנה'):it.sub)}
+ if(!npOpen)return;
+ const k=cur.key+(wk?wk.i:'');if(npKey===k)return;npKey=k;
+ $('#npbg').innerHTML=sceneSvg(sk,'nb');$('#npart').innerHTML=sceneSvg(sk,'na');
+ const body=$('#npbody');
+ if(wk){const s=SEGS[wk.i],nx=SEGS[wk.i+1];
+  setText('#npkick',L('שלב ')+(wk.i+1)+L(' מתוך ')+SEGS.length+' · '+SND[s.s]);setText('#npttl',s.n);
+  body.innerHTML=`<div class="big" id="wkbig">${mmss(s.m*60-wk.el)}</div><div class="bar"><i id="wkbar"></i></div>
+  <p class="npd">${nx?L('הבא: ')+esc(nx.n)+' · '+nx.m+L(' דק\''):L('שלב אחרון')}</p>
+  ${s.cue?`<p class="cue"><small>${L("הנחיה למנחה")}</small>${esc(s.cue)}</p>`:''}
+  <div class="btns wkctl"><button class="ghost" id="wprev">${L("שלב קודם")}</button><button class="ghost" id="wnext">${L("שלב הבא")}</button><button class="ghost" id="wproj">${L("מסך מלא להקרנה")}</button><button class="ghost" id="wpart">${$('#np').classList.contains('part')?L('הצגת ההנחיות'):L('הסתרת ההנחיות')}</button></div>`;
+  return}
+ setText('#npkick',{tr:L('תדרים'),mu:L('מסע מוזיקה'),solf:L('תדר סולפג\'יו'),jr:L('מסע צליל'),med:L('מדיטציה מונחית')}[cur.kind]+' · '+it.sub);setText('#npttl',it.title);
+ if(med){const st=med.m.steps[Math.max(0,med.i)];
+  body.innerHTML=`<p class="npline" id="npline" aria-live="polite">${esc(st[1])}</p>${med.m.id==='box'?'':'<div class="dots" id="dots"></div>'}
+  <label class="chk"><input type="checkbox" id="voice" ${P.voice?'checked':''}> ${L("הקראה בקול")} ${heVoice?'':L('(אין קול עברי בדפדפן הזה)')}</label>`;drawDots()}
+ else body.innerHTML=`<p class="npd">${esc(it.desc)}</p>`+(cur.kind==='mu'?`<div class="phs" id="phs">${PH.map((x,i)=>`<button data-ph="${i}" aria-label="${L("מעבר לשלב")} ${x[0]}">${x[0]}</button>`).join('')}</div>`:'')+(cur.kind==='tr'||cur.id==='raga'?L('<p class="eyebrow">מומלץ להאזין באוזניות</p>'):'');
+}
+function markCards(){document.querySelectorAll('[data-play]').forEach(b=>b.classList.toggle('on',!!cur&&b.dataset.play===cur.key))}
+
+/* ---------- pages ---------- */
+const CHEV='<svg viewBox="0 0 16 16"><path d="M6 3l5 5-5 5"/></svg>',CHEVL='<svg viewBox="0 0 16 16"><path d="M10 3L5 8l5 5"/></svg>';
+const PLAYI='<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';
+let cn=0;
+function card(key){const it=ITEMS[key];return `<button class="card" data-play="${key}"><span class="art">${sceneSvg(it.scene,'c'+(cn++))}<span class="live">${L("מתנגן")}</span></span><b>${esc(it.title)}</b><small>${esc(it.sub)}</small></button>`}
+function shelf(id,title,sub,keys,cls=''){return `<section class="shelf"><div class="sh"><div><h2>${title}</h2>${sub?`<p>${sub}</p>`:''}</div><div class="arr"><button data-rail="${id}" data-dir="1" aria-label="${L("הקודם")}">${EN?CHEVL:CHEV}</button><button data-rail="${id}" data-dir="-1" aria-label="${L("הבא")}">${EN?CHEV:CHEVL}</button></div></div><div class="rail ${cls}" id="r-${id}">${keys.map(card).join('')}</div></section>`}
+function hero(key,eb,extra=''){const it=ITEMS[key];return `<section class="hero"><div class="art">${sceneSvg(it.scene,'h')}</div><div class="hcap"><p class="eyebrow">${eb}</p><h1>${esc(it.title)}</h1><p class="d">${esc(it.desc)}</p><div class="btns"><button class="cta" data-play="${key}">${PLAYI}<span>${L("האזנה")}${it.len?' · '+Math.round(it.len/60)+L(' דקות'):''}</span></button>${extra}</div></div></section>`}
+function bowlBtn(f,i){const w=158-i*13,h=w*.62;return `<button class="bowl" data-bowl="${i}" aria-label="${L("קערת")} ${NOTES[i][0]}, ${NOTES[i][1]}"><span class="rip"></span><svg width="${w}" height="${h}" viewBox="0 0 120 74" aria-hidden="true"><ellipse cx="60" cy="70" rx="46" ry="4" fill="#000" opacity=".35"/><path d="M8 20 C10 58 32 68 60 68 C88 68 110 58 112 20 Z" fill="url(#gm)"/><path d="M84 24 C86 50 76 62 60 66 C80 64 102 54 106 24 Z" fill="#000" opacity=".18"/><ellipse cx="60" cy="20" rx="52" ry="11" fill="url(#gr)"/><ellipse cx="60" cy="21" rx="45" ry="8" fill="#000" opacity=".4"/><path d="M14 26 C18 44 28 54 40 60" stroke="#fff" stroke-opacity=".35" stroke-width="2" fill="none"/></svg><span class="lb"><b>${NOTES[i][0]}</b>${NOTES[i][1]}<br>${Math.round(f*tune())} ${L("הרץ")}</span></button>`}
+function flash(k){const b=document.querySelector(`[data-bowl="${k}"]`);if(!b)return;b.classList.remove('hit');void b.offsetWidth;b.classList.add('hit')}
+
+function renderView(){
+ cn=0;const v=$('#view');let h='';
+ if(tab==='frequencies'){
+  h=hero('mu:tibet',L('מסע מוזיקה · ניקוי אנרגיה'))
+   +shelf('tr',L('תדרים לפי מצב'),L('רוגע, שינה, חלימה וזימון מציאות. גלים בינאורליים, להאזנה באוזניות.'),TR.map(t=>'tr:'+t.id))
+   +shelf('mu',L('מסעות מוזיקה'),L('מוזיקה ארוכה עם מבנה ודעיכה שקטה בסוף. נוצרת מחדש בכל האזנה.'),MU.map(m=>'mu:'+m.id))
+   +shelf('solf',L('תדרי סולפג\'יו'),L('צלילים נקיים לתרגול ולטיפול. התיאורים לפי המסורת, לא ממצא מחקרי.'),SOLF.map(s=>'solf:'+s[0]),'sm');
+ }
+ if(tab==='meditate'){
+  h=hero('med:future',L('מדיטציה מונחית · זימון מציאות'))
+   +shelf('nlp',L('כלים מתוך ה-NLP'),L('עיגון, ציר זמן ועתיד מוגשם, כתרגול מודרך.'),['med:anchor','med:timeline','med:future'],'tall')
+   +shelf('rest',L('רוגע, נשימה ושינה'),'',['med:safe','med:body','med:box'],'tall')
+   '';
+ }
+ if(tab==='sound'){
+  h=`<section class="ih"><div class="hcap"><p class="eyebrow">${L("סאונד הילינג · תרגול אישי")}</p><h1>${L("שבע קערות")}</h1><p class="d">${L("קערה לכל מרכז אנרגיה, מהשורש ועד הכתר. הקשה מנגנת צליל אחד, ולחיצה ארוכה מפיקה צליל מתמשך, כמו העברת מקל על שפת הקערה.")}</p></div>
+   <div class="bowls">${BASE.map((f,i)=>bowlBtn(f,i)).join('')}</div>
+   <div class="inst"><button class="ghost" id="gong">${L("גונג")}</button><button class="ghost" id="chm">${L("פעמוני רוח")}</button><select id="tune" aria-label="${L("כיוון")}"><option value="440" ${P.tune!=='432'?'selected':''}>${L("כיוון 440 הרץ")}</option><option value="432" ${P.tune==='432'?'selected':''}>${L("כיוון 432 הרץ")}</option></select></div></section>`
+   +shelf('jr',L('מסעות צליל'),L('להפעלה ברקע, לתרגול אישי או בזמן טיפול.'),JOURNEYS.map(j=>'jr:'+j.id));
+ }
+ if(tab==='workshop'){
+  const tot=SEGS.reduce((a,x)=>a+x.m,0),ci=wk?wk.i:-1;
+  h=`<section class="wk"><div class="hcap"><p class="eyebrow">${L("למנחים · סאונד הילינג בקבוצה")}</p><h1>${L("מצב סדנה")}</h1><p class="d">${L("בנו רצף שלבים, והמערכת תוביל את המפגש: צליל מתאים לכל שלב, מעבר עם פעמונים, ספירה לאחור והנחיה אישית למנחה. אפשר להקרין על מסך גדול ולהסתיר את ההנחיות מהמשתתפים.")}</p></div>
+   <div class="chips">${Object.entries(PRE).map(([k,[n]])=>`<button data-pre="${k}">${n}</button>`).join('')}</div>
+   <div class="tl">${SEGS.map((s,i)=>`<span style="--m:${s.m};--c:${SNDC[s.s]||'#aaa'}" class="${i===ci?'cur':''}">${esc(s.n)}<i>${s.m} ${L("דק'")}</i></span>`).join('')}</div>
+   <div class="btns"><button class="cta" data-play="wk:wk">${PLAYI}<span>${wk?L('פתיחת המפגש'):L('התחלת המפגש · ')+tot+L(' דקות')}</span></button><button class="ghost" id="wadd">${L("הוספת שלב")}</button></div></section>
+   <section class="segs">${SEGS.map((s,i)=>`<div class="seg"><span class="n">${i+1}</span><span class="sw" style="--c:${SNDC[s.s]||'#aaa'}"></span>
+    <input type="text" id="sn${i}" data-sn="${i}" value="${esc(s.n)}" aria-label="${L("שם השלב")}">
+    <div class="mins"><button data-dm="${i}" data-d="-1" aria-label="${L("פחות דקה")}">−</button><output>${s.m} ${L("דק'")}</output><button data-dm="${i}" data-d="1" aria-label="${L("עוד דקה")}">+</button></div>
+    <select id="ss${i}" data-ss="${i}" aria-label="${L("צליל")}">${Object.entries(SND).map(([k,v])=>`<option value="${k}" ${k===s.s?'selected':''}>${v}</option>`).join('')}</select>
+    <button class="x" data-del="${i}" aria-label="${L("מחיקת שלב")}">×</button></div>`).join('')}</section>`;
+ }
+ v.innerHTML=h;
+ document.querySelectorAll('nav a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+tab));
+ document.querySelector('nav a[aria-current]')?.setAttribute('aria-current','page');
+ markCards();
+}
+
+/* ---------- events ---------- */
+function route(){const h=location.hash.slice(1);tab=['frequencies','meditate','sound','workshop'].includes(h)?h:'frequencies';renderView();scrollTo(0,0)}
+addEventListener('hashchange',route);
+const saveSegs=()=>{P[SEGK]=SEGS;saveP()};
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.play){if(cur&&cur.key===d.play)openNP();else play(d.play);return}
+ if(d.ph!==undefined){if(canSeek()){const i=+d.ph;seekTo(i?PH[i-1][1]*cur.len:0)}return}
+ if(d.rail){const r=$('#r-'+d.rail);r.scrollBy({left:+d.dir*(EN?-1:1)*r.clientWidth*.8,behavior:RM?'auto':'smooth'});return}
+ if(d.bowl!==undefined&&e.detail===0){audio();bowl(A.inst,BASE[+d.bowl]*tune(),.3,18);flash(+d.bowl);return}
+ switch(b.id){
+  case 'lang':{P.lang=EN?'he':'en';saveP();const u=new URL(location.href);u.searchParams.delete('lang');history.replaceState(null,'',u.href);location.reload();return}
+  case 'mopen':openNP();return;
+  case 'mplay':case 'npplay':togglePause();return;
+  case 'mstop':case 'npstop':stopAll();if(tab==='workshop')renderView();return;
+  case 'npclose':closeNP();renderPlayer();return;
+  case 'npback':seekTo(cur.el-15);return;
+  case 'npfwd':seekTo(cur.el+15);return;
+  case 'gong':audio();gong(A.inst);return;
+  case 'chm':audio();chimes(A.inst,6);return;
+  case 'wnext':wkGo(wk.i+1);return;
+  case 'wprev':wkGo(Math.max(0,wk.i-1));return;
+  case 'wproj':{const np=$('#np'),on=np.classList.toggle('proj');try{on?np.requestFullscreen?.().catch(()=>{}):document.fullscreenElement&&document.exitFullscreen()}catch(err){}return}
+  case 'wpart':$('#np').classList.toggle('part');npKey=null;renderPlayer();return;
+  case 'wadd':SEGS.push({n:L('שלב חדש'),m:5,s:'calm',cue:''});saveSegs();renderView();return;
+ }
+ if(d.pre){if(wk)return;SEGS=mk(PRE[d.pre][1]);saveSegs();renderView()}
+ else if(d.dm!==undefined){const s=SEGS[+d.dm];s.m=Math.max(1,Math.min(90,s.m+ +d.d));saveSegs();renderView()}
+ else if(d.del!==undefined){if(SEGS.length<2||(wk&&+d.del===wk.i))return;SEGS.splice(+d.del,1);if(wk&&+d.del<wk.i)wk.i--;saveSegs();renderView()}
+});
+document.addEventListener('keydown',e=>{if(npOpen&&canSeek()&&(e.key==='ArrowRight'||e.key==='ArrowLeft')&&!e.target.closest('input,select,textarea')){e.preventDefault();seekTo(cur.el+(e.key==='ArrowRight'?15:-15));return}
+ if(e.key==='Escape'&&npOpen){const np=$('#np');if(np.classList.contains('proj'))np.classList.remove('proj');else{closeNP();renderPlayer()}}});
+let hold=null;
+document.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-bowl]');if(!b)return;e.preventDefault();audio();const i=+b.dataset.bowl,f=BASE[i]*tune();
+ hold={b,i,f,rim:null,t:setTimeout(()=>{hold.rim=rim(f);b.classList.add('rim')},380)}});
+const up=()=>{if(!hold)return;clearTimeout(hold.t);if(hold.rim){hold.rim();hold.b.classList.remove('rim')}else{bowl(A.inst,hold.f,.32,18);flash(hold.i)}hold=null};
+document.addEventListener('pointerup',up);document.addEventListener('pointercancel',up);
+document.addEventListener('change',e=>{const t=e.target;
+ if(t.id==='voice'){P.voice=t.checked;saveP();if(!t.checked)try{speechSynthesis.cancel()}catch(err){}}
+ else if(t.id==='tune'){P.tune=t.value;saveP();renderView()}
+ else if(t.id==='tmr'){P.tmr=t.value;saveP();armTimer()}
+ else if(t.dataset.ss!==undefined){SEGS[+t.dataset.ss].s=t.value;saveSegs();if(wk&&+t.dataset.ss===wk.i)wkGo(wk.i);else renderView()}
+ else if(t.dataset.sn!==undefined){const s=SEGS[+t.dataset.sn];s.n=t.value||L('שלב');if(!s.cue&&CUE[s.n])s.cue=CUE[s.n];saveSegs();renderView()}
+});
+$('#vol').addEventListener('input',e=>{P.vol=e.target.value;saveP();if(A)A.master.gain.setTargetAtTime(+e.target.value,A.ctx.currentTime,.05)});
+if(P.vol)$('#vol').value=P.vol;if(P.tmr)$('#tmr').value=P.tmr;
+renderPlayer();
+const start=d=>{if(d&&d.tab&&!location.hash)location.hash='#'+d.tab;route()};
+const hot=window.claude&&window.claude.hot;
+if(hot){hot.snapshot(()=>({tab}));hot.ready(start)}else start(null);
+}
+</script>
+</body>
+</html>
